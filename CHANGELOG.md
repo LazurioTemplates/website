@@ -5,6 +5,8 @@ version is independent of the App generation (`docs/extending.md`).
 
 ## Unreleased
 
+## 0.4.0 — 2026-11-30
+
 ### For whoever runs it
 
 - The stack profile release `content@2027.04`: `@lazurio/module-kit` v0.7.0
