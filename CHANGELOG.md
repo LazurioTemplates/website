@@ -5,6 +5,14 @@ version is independent of the App generation (`docs/extending.md`).
 
 ## Unreleased
 
+### For whoever runs it
+
+- The stack profile release `content@2027.04`: `@lazurio/module-kit` v0.7.0
+  instead of v0.6.0, without the new DEV frame: Astro renders its pages
+  without Vite's `transformIndexHtml`, which the frame's plugin needs.
+  Nothing people see changes, and nothing in an adopted copy's own files;
+  take it by merging the tag.
+
 ## 0.3.0 — 2026-11-24
 
 ### For whoever runs it
