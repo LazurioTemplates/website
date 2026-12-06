@@ -1,36 +1,37 @@
 ---
 title: Úvod
-description: Example pomáhá menším firmám ověřit, co jejich online prodeji opravdu pomáhá. Nejdřív v malém, s měřením a jasným výsledkem.
+description: Example je marketingová agentura z Prahy. Navrhujeme značky, točíme obsah a spouštíme kampaně, jejichž výsledek uvidíte v číslech.
 hero:
-  eyebrow: Analytika a experimenty pro menší firmy
-  title: Ověříme, co vašemu prodeji opravdu pomáhá.
-  lead: Novou nabídku, cenu nebo stránku nejdřív vyzkoušíme v malém a změříme výsledek. Naplno zavádíte jen to, co se prokazatelně vyplatí.
+  eyebrow: Marketingová agentura z Prahy
+  title: Kampaně, kterých si lidé všimnou.
+  lead: Navrhneme značku, natočíme obsah a spustíme kampaň. Každý měsíc pak uvidíte, kolik zákazníků vám přinesla.
   actions:
-    - label: Domluvit konzultaci
+    - label: Domluvit schůzku
       href: /kontakt/
-    - label: Naše služby
+    - label: Co děláme
       href: /sluzby/
+image: ../media/studio.jpg
+imageAlt: Tři lidé z Example ve světlém studiu u velkého stolu s vytištěnými návrhy kampaně.
 facts:
-  - value: od 2019
-    label: pomáháme firmám s prodejem
-  - value: "140"
-    label: vyhodnocených experimentů
-  - value: 6 týdnů
-    label: trvá typický experiment
+  - value: "120+"
+    label: kampaní pro české značky
+  - value: "14"
+    label: lidí ve vlastním studiu
+  - value: 3,4×
+    label: průměrná návratnost výdajů na reklamu
 highlights:
-  - title: Nejdřív data
-    text: Začínáme tím, co už víte. Projdeme web, objednávky a dotazy zákazníků a teprve potom navrhujeme změny.
-  - title: Malé kroky
-    text: Každou změnu vyzkoušíme na části zákazníků. Když nevyjde, nic velkého jste neriskovali.
-  - title: Jasný výsledek
-    text: Na konci dostanete číslo a doporučení, jestli změnu zavést, upravit, nebo zastavit.
+  - title: Jeden silný nápad
+    text: Každá kampaň stojí na jedné myšlence, kterou si lidé zapamatují. Kanály a formáty vybíráme až potom.
+  - title: Vlastní studio
+    text: Fotky a krátká videa točíme sami. Obsah máte hotový za pár dní, ne za měsíc.
+  - title: Výsledky v číslech
+    text: Každý měsíc dostanete přehled, co kampaně přinesly a kam dát další korunu.
 ---
 
 ## Pro koho pracujeme
 
-Pro e-shopy, výrobce a firmy se službami, které prodávají i online a chtějí
-vědět, co jim přivádí zákazníky. Nejčastěji s námi spolupracují firmy s pěti
-až padesáti lidmi, které nemají vlastního analytika.
+Pro značky, které chtějí růst: e-shopy, kavárny a restaurace, výrobce
+i firmy se službami. Nejčastěji s námi spolupracují firmy s deseti až dvěma
+sty lidmi, které nemají vlastní marketingový tým, nebo ho chtějí posílit.
 
-Spolupráce začíná krátkou konzultací zdarma. [Napište nám](/kontakt/), s čím
-potřebujete pomoct.
+První schůzka je zdarma. [Napište nám](/kontakt/), co chystáte.

@@ -202,8 +202,12 @@ one and never copy another company's text or images:
 4. `services/` and `news/`: replace the examples or delete them. A list page
    without items says so; delete the page too when the website will not have
    that list.
-5. `media/`: replace `share.png` with the Organization's own link preview
-   (1200 × 630 px) and delete the example chart.
+5. `media/`: replace `share.jpg` with the Organization's own link preview
+   (1200 × 630 px) and delete Example's photographs, with the `image` and
+   `imageAlt` that name them and the people's `photo`. They show an invented
+   company and people who do not exist; never present them as the
+   Organization's own. Use the Organization's own photographs where it has
+   them.
 
 With the `sample` start, keep Example's content in the chosen language and do
 the identity, the language and the look; tell the person that the content is

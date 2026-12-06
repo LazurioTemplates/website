@@ -1,10 +1,12 @@
 ---
 title: Services
-description: Sales audits, trial experiments, measurement and reports, and team training. What Example does for you, how long it takes and what it costs.
+description: Brand and identity, creative campaigns, social media and content, and performance marketing. What Example does for you and what it costs.
 menu: main
 order: 10
 shows: services
 ---
 
-Every engagement starts with a short consultation. Based on it we choose the
-service that makes sense and tell you the price and the dates up front.
+Every engagement starts with a free meeting. Then we send you a proposal
+with the price and the dates. The services combine well: most often we start
+with the brand or a campaign and continue with content and performance
+advertising.

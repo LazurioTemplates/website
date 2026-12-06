@@ -1,8 +1,9 @@
 ---
-// The header: the brand's logo symbol with the website's name, and the main
-// menu as the design system's horizontal navigation. Below the design
-// system's `lg` breakpoint the menu collapses behind a "Menu" button; without
-// JavaScript it stays open (site.css).
+// The header: the brand's logo symbol with the website's name, the main
+// menu as the design system's horizontal navigation and, on a wide screen,
+// the call to action. Below the design system's `lg` breakpoint the menu
+// collapses behind a "Menu" button; without JavaScript it stays open
+// (site.css).
 import Button from "design-system/astro/Button.astro";
 import Logo from "design-system/astro/Logo.astro";
 import Nav from "design-system/astro/Nav.astro";
@@ -15,6 +16,8 @@ interface Props {
 
 const { site, path } = Astro.props;
 const t = site.texts;
+// The call to action of the website, on a wide screen beside the menu.
+const action = site.settings.callToAction?.action;
 const items = site.mainMenu.map((item) => ({
   href: item.path,
   label: item.label,
@@ -51,6 +54,13 @@ const items = site.mainMenu.map((item) => ({
             class="site-nav"
           />
         </>
+      )
+    }
+    {
+      action && action.href !== path && (
+        <Button href={action.href} variant="primary" size="sm" class="site-header-action" locale={site.language}>
+          {action.label}
+        </Button>
       )
     }
   </div>

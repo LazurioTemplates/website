@@ -25,13 +25,13 @@ Work in a task worktree of this module on a branch of its own.
 | `address` | `street`, `postalCode`, `city`, `country` | `110 00`, `Praha 1` |
 | `hours` | Rows of `days` and `time` | `Pondělí až čtvrtek`, `9.00–17.00` |
 | `company` | `id` (in Czechia IČO, in quotes), `vatId` (DIČ or another VAT number, optional), `register` (the register entry, optional) | `"12345678"`, `CZ12345678` |
-| `people` | People to contact: `name`, `role`, optional `email` and `phone` | |
+| `people` | People to contact: `name`, `role`, optional `email`, `phone` and `photo` (`./media/<file>`, a square portrait) | |
 
 - Take every value from the person or from an official source (the
   commercial register for IČO, DIČ and the register entry). Never guess one.
-- A person's name, e-mail or phone is personal data: add someone to `people`
-  only when the person you work for says that colleague agreed, and remove
-  them when asked.
+- A person's name, e-mail, phone or photo is personal data: add someone to
+  `people` only when the person you work for says that colleague agreed, the
+  photo too, and remove them when asked.
 - Czech law asks a business to show its name, seat, IČO and register entry on
   its website (§ 435 of the Civil Code); keep `company` and `address` filled in.
 

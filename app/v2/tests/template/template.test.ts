@@ -49,7 +49,7 @@ describe.skipIf(!isTemplate)("template contract", () => {
     expect(packageJson.devDependencies["@biomejs/biome"]).toBe("2.6.4");
     expect(read("README.md")).toContain("content@2027.04");
     expect((packageJson.dependencies as Record<string, string>)["design-system"]).toBe(
-      "github:LazurioTemplates/design-system#v2.0.0",
+      "github:LazurioTemplates/design-system#v3.1.1",
     );
     expect(read("CHANGELOG.md")).toContain(`## ${packageJson.version}`);
   });

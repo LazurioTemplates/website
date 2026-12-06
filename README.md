@@ -1,7 +1,8 @@
 # Website
 
-The company website of **Example**, an invented Organization, in Czech and
-English. All content is fictional.
+The website of **Example**, an invented marketing agency, in Czech and
+English. All content is fictional, and its photographs were generated for the
+template: they show people and places that do not exist.
 
 A module of Lazurio for the Organization's website: its pages, services,
 news and contacts. People and agents change the website by changing its
@@ -32,7 +33,7 @@ without the person's instruction. LazurioTemplates publishes the template.
   the whole website.
 - The look is the design system
   [`LazurioTemplates/design-system`](https://github.com/LazurioTemplates/design-system)
-  v2.0.0 as a package (`"design-system": "github:LazurioTemplates/design-system#v2.0.0"`):
+  v3.1.1 as a package (`"design-system": "github:LazurioTemplates/design-system#v3.1.1"`):
   its styles, fonts, tokens and components. The Organization's own design
   system, or a newer release, is a change of that one dependency
   ([`docs/extending.md`](docs/extending.md#the-design-system)).
@@ -50,12 +51,15 @@ without the person's instruction. LazurioTemplates publishes the template.
 
 - **Pages** from `data/v2/<language>/pages/`, each at the address of its file
   name, in the main menu or the footer as their front matter says. The home
-  page has a headline with buttons, numbers, highlights, the services and the
-  newest news.
-- **Services** (or products) with a card and a page of their own, with a price.
-- **News**, newest first, with drafts that stay off the website.
+  page has a headline with a photograph and buttons, numbers on the deep blue
+  band, highlights, the services and the newest news.
+- **Services** (or products) with a card and a page of their own, each with
+  its picture and price.
+- **News**, newest first, as cards with their picture, with drafts that stay
+  off the website.
 - **Contacts** on their page, in every footer and in the data for search
-  engines: address, e-mail, phone, hours, people and company details.
+  engines: address, e-mail, phone, hours, people with their portrait and
+  company details.
 - **For search engines and link previews**: a title and description on every
   page, canonical addresses, Open Graph and Twitter cards, `sitemap.xml`,
   `robots.txt` and the Organization in schema.org data. Indexing stays off

@@ -1,32 +1,39 @@
 ---
+// The news as cards with their picture, newest first: title, summary and the
+// day of publication; the whole card leads to the item.
 import { isoDay } from "../content/model";
 import { formatDate } from "../lib/format";
 import type { Site } from "../lib/site";
+import Tile from "./Tile.astro";
 
 interface Props {
   site: Site;
   news: Site["news"];
+  headingLevel: 2 | 3;
 }
 
-const { site, news } = Astro.props;
+const { site, news, headingLevel } = Astro.props;
 ---
 
 {
   news.length === 0 ? (
     <p class="site-quiet">{site.texts.noNews}</p>
   ) : (
-    <ul class="site-news" role="list">
+    <ul class="site-grid" role="list">
       {news.map(({ entry, path }) => (
-        <li class="site-news-item">
-          <time class="ds-type-meta ds-numeric" datetime={isoDay(entry.data.date)}>
-            {formatDate(entry.data.date, site.settings.locale)}
-          </time>
-          <div>
-            <h3 class="ds-type-title site-news-title">
-              <a href={path}>{entry.data.title}</a>
-            </h3>
-            <p class="site-quiet">{entry.data.summary}</p>
-          </div>
+        <li>
+          <Tile
+            href={path}
+            title={entry.data.title}
+            summary={entry.data.summary}
+            headingLevel={headingLevel}
+            image={entry.data.image}
+            imageAlt={entry.data.imageAlt}
+          >
+            <time slot="foot" class="ds-numeric" datetime={isoDay(entry.data.date)}>
+              {formatDate(entry.data.date, site.settings.locale)}
+            </time>
+          </Tile>
         </li>
       ))}
     </ul>

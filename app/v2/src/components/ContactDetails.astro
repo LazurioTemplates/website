@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import Card from "design-system/astro/Card.astro";
 import { telHref } from "../lib/format";
 import type { Site } from "../lib/site";
@@ -55,20 +56,35 @@ const t = site.texts;
       <ul class="site-grid" role="list">
         {contacts.people.map((person) => (
           <li>
-            <Card title={person.name} description={person.role} headingLevel={3}>
-              {person.email && (
-                <p>
-                  <a class="site-break" href={`mailto:${person.email}`}>
-                    {person.email}
-                  </a>
-                </p>
+            <article class="ds-card site-person">
+              {person.photo && (
+                <Image
+                  class="site-person-photo"
+                  src={person.photo}
+                  alt={person.name}
+                  widths={[...new Set([400, 800].map((width) => Math.min(width, person.photo?.width ?? width)))]}
+                  sizes="(max-width: 640px) 100vw, 400px"
+                  format="webp"
+                  loading="lazy"
+                />
               )}
-              {person.phone && (
-                <p>
-                  <a href={telHref(person.phone)}>{person.phone}</a>
-                </p>
-              )}
-            </Card>
+              <div class="site-person-text">
+                <h3 class="ds-card__title">{person.name}</h3>
+                <p class="ds-card__description">{person.role}</p>
+                {person.email && (
+                  <p>
+                    <a class="site-break" href={`mailto:${person.email}`}>
+                      {person.email}
+                    </a>
+                  </p>
+                )}
+                {person.phone && (
+                  <p>
+                    <a href={telHref(person.phone)}>{person.phone}</a>
+                  </p>
+                )}
+              </div>
+            </article>
           </li>
         ))}
       </ul>

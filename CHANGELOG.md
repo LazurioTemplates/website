@@ -5,6 +5,44 @@ version is independent of the App generation (`docs/extending.md`).
 
 ## Unreleased
 
+## 0.5.0 — 2026-12-06
+
+The example website becomes the website of a marketing agency with
+photographs, in the look of Lazurio's design system 3.
+
+### What people see
+
+- **Example is a marketing agency.** New example content in Czech and
+  English: brand and identity, creative campaigns, social media and content,
+  performance marketing; an about page with the team; three news items; three
+  people to talk to.
+- **Photographs.** The home page opens with a photograph beside the heading,
+  services and news are cards with their picture, a service has its picture
+  beside its heading, a news item and the about page have a wide one, and the
+  people on the contact page have their portrait. The photographs were
+  generated for the template and show no real person or place (`NOTICE`).
+- **Lazurio's look.** The numbers stand on the deep blue band, the highlights
+  are numbered in the accent, the header is sticky with the call to action
+  beside the menu on a wide screen, and the call to action closes the page on
+  a light blue surface.
+
+### For whoever takes it
+
+- `"design-system": "github:LazurioTemplates/design-system#v3.1.1"` instead of
+  v2.0.0. Nothing changes in a module's own files; an Organization with its
+  own design system keeps its dependency.
+- New, optional: a person's `photo` in `contacts.yaml`. A page's `image` with
+  a hero now stands beside the hero heading; without a hero it is a wide
+  picture below the title. Existing content builds as it is.
+- The example content in `data/v2/` is new, with new file names. When an
+  adopted module with its own content merges this release, the merge adds
+  Example's new services, news and photographs to its `data/v2/`: delete them
+  before the pull request (`git diff --name-only --diff-filter=A HEAD^1 HEAD
+  -- data/v2` lists them) and keep the module's own content, as
+  `docs/extending.md` says. `bun run check` then passes as before.
+- The link preview of the example is `media/share.jpg` instead of
+  `media/share.png` (`docs/adoption.md`, step 7).
+
 ## 0.4.0 — 2026-11-30
 
 ### For whoever runs it

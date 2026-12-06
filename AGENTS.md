@@ -109,7 +109,7 @@ hosting serve, so check the build before the pull request.
 
 The website takes its look from the design system as a package: the
 dependency `design-system` in `app/v2/package.json`, a Git dependency on a
-released tag (today `github:LazurioTemplates/design-system#v2.0.0`), locked in
+released tag (today `github:LazurioTemplates/design-system#v3.1.1`), locked in
 `bun.lock` with its commit and checksum (Lazurio Module Standard: a design
 system's assets come as a dependency on its package, never by a relative
 path).

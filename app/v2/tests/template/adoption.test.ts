@@ -95,8 +95,14 @@ function adopt(language: Language): string {
   writeJson(join(content, "contacts.yaml"), contacts);
   rmSync(join(content, "services"), { recursive: true });
   rmSync(join(content, "news"), { recursive: true });
+  // Example's photographs go; the pages keep their text without a picture.
   for (const name of readdirSync(join(content, "media"))) {
-    if (name !== "share.png") rmSync(join(content, "media", name));
+    if (name !== "share.jpg") rmSync(join(content, "media", name));
+  }
+  for (const name of readdirSync(join(content, "pages"))) {
+    const file = join(content, "pages", name);
+    const text = readFileSync(file, "utf8").replace(/^image(?:Alt)?: .*\n/gm, "");
+    writeFileSync(file, text);
   }
   const privacy = readdirSync(join(content, "pages")).find((name) =>
     readFileSync(join(content, "pages", name), "utf8").includes("menu: footer"),

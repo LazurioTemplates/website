@@ -18,6 +18,11 @@ const text: [ColorRole, ColorRole][] = [
   ["ink-muted", "surface-muted"],
   ["on-action", "action"],
   ["on-action", "action-hover"],
+  // The facts on the deep band, the eyebrow and the call to action.
+  ["band-ink", "band"],
+  ["band-ink-muted", "band"],
+  ["accent-strong", "accent-soft"],
+  ["ink", "accent-soft"],
 ];
 const graphic: [ColorRole, ColorRole][] = [
   ["line-strong", "surface"],
@@ -27,6 +32,7 @@ const graphic: [ColorRole, ColorRole][] = [
   ["action", "bg"],
   ["action", "surface"],
   ["ink", "bg"],
+  ["accent", "accent-soft"],
 ];
 
 describe("contrast of the pairs the website uses (WCAG AA)", () => {
