@@ -36,7 +36,10 @@ without the person's instruction. LazurioTemplates publishes the template.
   v3.1.1 as a package (`"design-system": "github:LazurioTemplates/design-system#v3.1.1"`):
   its styles, fonts, tokens and components. The Organization's own design
   system, or a newer release, is a change of that one dependency
-  ([`docs/extending.md`](docs/extending.md#the-design-system)).
+  ([`docs/extending.md`](docs/extending.md#the-design-system)). On top of it
+  `app/v2/src/styles/brand.css` gives the example its own brand: the invented
+  agency's fonts (Bricolage Grotesque, DM Sans) and colours, with its logo
+  and icon in `data/v2/<language>/media/`.
 - [`docs/publishing.md`](docs/publishing.md): what the build produces and how
   the website gets onto the internet. Lazurio shows it to the Organization;
   publishing it to the public is a separate step on a hosting of the
@@ -67,7 +70,7 @@ without the person's instruction. LazurioTemplates publishes the template.
 - **Accessibility**: one h1 per page, landmarks and a skip link, a menu that
   works with a keyboard and without JavaScript, images with alternative text,
   and colour pairs that reach WCAG AA in the light and dark theme.
-- **Speed**: static pages, the design system's fonts served with the website
+- **Speed**: static pages, the fonts served with the website
   (no other origin), under 1 kB of JavaScript per page (the menu), and images
   converted to WebP in the sizes screens need.
 

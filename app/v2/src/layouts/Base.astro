@@ -1,7 +1,9 @@
 ---
 // The design system's styles (tokens, fonts, base and every component) from
-// its package, then the website's own layout on its tokens (site.css).
+// its package, the website's brand on its tokens (brand.css), then the
+// website's own layout on its tokens (site.css).
 import "design-system/styles.css";
+import "../styles/brand.css";
 import "../styles/site.css";
 import type { ImageMetadata } from "astro";
 import Footer from "../components/Footer.astro";

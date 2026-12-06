@@ -80,6 +80,10 @@ function adopt(language: Language): string {
     string,
     unknown
   >;
+  // Example's logo and icon go with its media; the header shows the design
+  // system's logo symbol with the name.
+  delete site.logo;
+  delete site.icon;
   Object.assign(site, {
     name: "Adopted",
     legalName: "Adopted Organization s.r.o.",

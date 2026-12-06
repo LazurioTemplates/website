@@ -152,7 +152,11 @@ function checkLanguage(root: string, language: Language): CheckedLanguage {
 
   const settingsFile = join(root, "site.yaml");
   const settings = yamlFile(settingsFile, siteSchema(imagePath));
-  if (settings) checkImage(settingsFile, settings.shareImage);
+  if (settings) {
+    for (const image of [settings.shareImage, settings.logo, settings.icon]) {
+      checkImage(settingsFile, image);
+    }
+  }
   const contactsFile = join(root, "contacts.yaml");
   const contacts = yamlFile(contactsFile, contactsSchema(imagePath));
   for (const person of contacts?.people ?? []) checkImage(contactsFile, person.photo);

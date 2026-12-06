@@ -5,9 +5,9 @@
 // collapses behind a "Menu" button; without JavaScript it stays open
 // (site.css).
 import Button from "design-system/astro/Button.astro";
-import Logo from "design-system/astro/Logo.astro";
 import Nav from "design-system/astro/Nav.astro";
 import type { Site } from "../lib/site";
+import SiteLogo from "./SiteLogo.astro";
 
 interface Props {
   site: Site;
@@ -28,8 +28,7 @@ const items = site.mainMenu.map((item) => ({
 <header class="site-header">
   <div class="site-container site-header-inner">
     <a class="site-home" href="/" aria-label={t.homeLink(site.settings.name)}>
-      <Logo wordmark={false} size="sm" />
-      <span class="site-wordmark">{site.settings.name}</span>
+      <SiteLogo site={site} />
     </a>
     {
       items.length > 0 && (

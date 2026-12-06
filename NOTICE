@@ -2,9 +2,10 @@ Website template of the Lazurio Marketplace, LazurioTemplates/website
 Copyright (c) 2026 Lazurio contributors, licensed under MIT (see LICENSE).
 
 Everything in this repository is covered by the MIT license, except the
-photographs below: the code of the App, the content in data/v2/ in both
-languages, the link preview share.jpg as a composition, the skills for agents
-and the screenshots in docs/screenshots/ as compositions.
+photographs and the fonts below: the code of the App, the content in data/v2/ in both
+languages, the link preview share.jpg as a composition, the logo and the icon of the
+invented agency, the skills for agents and the screenshots in
+docs/screenshots/ as compositions.
 
 The company is invented. "Example", "Example s.r.o.", its wordmark, address,
 company and VAT numbers, register entry, people, services, prices, figures,
@@ -50,9 +51,16 @@ Third-party material
     https://unsplash.com/photos/wizWrRZJXSg
   - aktualita-video / news-video: Sam McGhee,
     https://unsplash.com/photos/KieCLNzKoBo
-- Fonts in images. The text in the link preview data/v2/*/media/share.jpg
-  was drawn with Inter Tight from the design system's package (SIL Open Font
-  License 1.1); no font file of it is included in this repository.
+- Fonts of the website's brand. app/v2/src/fonts/ holds Bricolage Grotesque
+  (Copyright 2022 The Bricolage Grotesque Project Authors) and DM Sans
+  (Copyright 2014 The DM Sans Project Authors), both under the SIL Open Font
+  License 1.1, whose texts lie beside them (LICENSE-bricolage-grotesque.txt,
+  LICENSE-dm-sans.txt). They are not covered by MIT; the static build serves
+  them with the website.
+- Logo and link preview. The logo and icon of the invented agency
+  (data/v2/*/media/logo.svg, icon.svg) are outlines of Bricolage Grotesque
+  drawn for this template, and the text of share.jpg is set in it; they are
+  covered by MIT as artwork, the font itself stays under its own license.
 - Dependencies. The App installs its npm dependencies at preparation time
   (app/v2/package.json, app/v2/bun.lock); they are not part of this
   repository and keep their own licenses: Astro (MIT) with its Markdown

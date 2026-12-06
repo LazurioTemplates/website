@@ -48,6 +48,7 @@ be deleted.
 | `url` | yes | The public address of the website without a path, `https://www.example.com`. Canonical addresses, link previews and the sitemap use it |
 | `locale` | yes | The locale of the website's language for dates and link previews: `cs_CZ`, `en_GB`, `en_US` |
 | `description` | yes | 50 to 160 characters about the whole website |
+| `logo`, `icon` | no | The Organization's logo with its name (an SVG, shown 30 px high in the header and the footer, its name as the alternative text) and its icon in the browser's tab (a square SVG or PNG), relative to this file; without them the design system's logo symbol beside the `name` |
 | `shareImage`, `shareImageAlt` | yes | The picture of a link shared elsewhere when a page has no image of its own (1200 × 630 px), relative to this file, and what it shows |
 | `indexing` | yes | `false` asks search engines not to index the website (`robots.txt`, the robots meta tag); `true` once it is public at `url` |
 | `callToAction` | no | `title`, optional `text` and `action` (`label`, `href`): the band at the end of the home page, the services page and every service |

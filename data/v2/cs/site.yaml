@@ -6,6 +6,8 @@ legalName: Example s.r.o.
 url: https://www.example.com
 locale: cs_CZ
 description: Example je marketingová agentura z Prahy. Značka, kampaně, obsah pro sociální sítě a výkonnostní reklama s výsledky v číslech.
+logo: ./media/logo.svg
+icon: ./media/icon.svg
 shareImage: ./media/share.jpg
 shareImageAlt: Značka Example, věta Kampaně, kterých si lidé všimnou, a dvě kolegyně u stolu s návrhy.
 # false until the website is public at `url`: search engines are asked not to

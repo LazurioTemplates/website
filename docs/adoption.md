@@ -179,6 +179,17 @@ so in the pull request; the Organization may adopt the design system template
 first. The wordmark beside the logo symbol is the text `name` of
 `data/v2/<language>/site.yaml`.
 
+**The brand of the website** (always): `app/v2/src/styles/brand.css` holds
+Example's fonts and colours on top of the design system, and `site.yaml`
+names Example's `logo` and `icon` in `media/`. With the Organization's own
+design system, empty `brand.css` to its comment (delete the font files in
+`app/v2/src/fonts/` with it), so that the design system's brand shows. Without
+one, put the Organization's colours and fonts into `brand.css` instead (only
+`--ds-*` properties and `@font-face`, fonts with a license that allows it in
+`app/v2/src/fonts/`, recorded in `NOTICE`); the contrast tests check them.
+Replace `logo` and `icon` with the Organization's own files, or delete the two
+lines, and the header shows the design system's logo symbol with the name.
+
 *Known limitation:* an Organization's design system is a private repository,
 and the module's GitHub Actions cannot install it without read access to it
 (Lazurio/LazurioPlatform#915). On an Environment with the person's SSH key it

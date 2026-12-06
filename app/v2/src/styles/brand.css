@@ -1,0 +1,132 @@
+/* The brand of the website on top of the design system: its type and its
+   colours. This file holds the brand of Example, the invented marketing
+   agency of the template: Bricolage Grotesque for headings, DM Sans for text
+   (both SIL Open Font License 1.1, served with the website from src/fonts/),
+   coral as the accent, deep green for the band and the buttons and a warm
+   paper background.
+
+   It may only set the design system's custom properties (`--ds-*`) and
+   declare fonts; tests/style.test.ts checks that, and tests/tokens.test.ts
+   checks the contrast of every pair the website draws with these values in
+   both themes. An Organization with its own design system empties this file,
+   so that the brand of its design system shows; one without it puts its own
+   colours and fonts here (docs/adoption.md). */
+
+@font-face {
+  font-family: "Bricolage Grotesque Variable";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../fonts/bricolage-grotesque-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque Variable";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../fonts/bricolage-grotesque-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "DM Sans Variable";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("../fonts/dm-sans-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "DM Sans Variable";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("../fonts/dm-sans-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Type and the accent's ramp, the same in both themes. */
+:root {
+  --ds-font-heading: "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif;
+  --ds-font-text: "DM Sans Variable", "DM Sans", system-ui, sans-serif;
+  --ds-type-hero-tracking: -0.028em;
+  --ds-type-display-tracking: -0.02em;
+  --ds-type-section-tracking: -0.02em;
+  --ds-type-title-tracking: -0.01em;
+  --ds-palette-accent-50: #fff1ea;
+  --ds-palette-accent-100: #ffdfd1;
+  --ds-palette-accent-200: #ffbfa6;
+  --ds-palette-accent-300: #ff9874;
+  --ds-palette-accent-400: #f5734a;
+  --ds-palette-accent-500: #e4572e;
+  --ds-palette-accent-600: #b9401c;
+  --ds-palette-accent-700: #933218;
+  --ds-palette-accent-800: #752a17;
+  --ds-palette-accent-900: #5c2416;
+  --ds-palette-accent-950: #34110a;
+}
+
+/* Light. */
+:root,
+[data-theme="light"] {
+  --ds-color-bg: #faf7f2;
+  --ds-color-surface-muted: #f8f5f0;
+  --ds-color-accent: #e4572e;
+  --ds-color-accent-strong: #b9401c;
+  --ds-color-accent-soft: #fdebe3;
+  --ds-color-action: #123d30;
+  --ds-color-action-hover: #1c5444;
+  --ds-color-on-action: #ffffff;
+  --ds-color-focus: #123d30;
+  --ds-color-band: #123d30;
+  --ds-color-band-tile: #1a4b3c;
+  --ds-color-band-edge: #28604e;
+  --ds-color-band-ink: #ffffff;
+  --ds-color-band-ink-muted: #b9dccc;
+}
+
+/* Dark, chosen or following the device. */
+[data-theme="dark"] {
+  --ds-color-accent: #ff9874;
+  --ds-color-accent-strong: #ffbfa6;
+  --ds-color-accent-soft: #3a1a10;
+  --ds-color-action: #a8e2c9;
+  --ds-color-action-hover: #c9eedd;
+  --ds-color-on-action: #0d2a21;
+  --ds-color-focus: #a8e2c9;
+  --ds-color-band: #123d30;
+  --ds-color-band-tile: #1a4b3c;
+  --ds-color-band-edge: #28604e;
+  --ds-color-band-ink: #ffffff;
+  --ds-color-band-ink-muted: #b9dccc;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ds-color-accent: #ff9874;
+    --ds-color-accent-strong: #ffbfa6;
+    --ds-color-accent-soft: #3a1a10;
+    --ds-color-action: #a8e2c9;
+    --ds-color-action-hover: #c9eedd;
+    --ds-color-on-action: #0d2a21;
+    --ds-color-focus: #a8e2c9;
+    --ds-color-band: #123d30;
+    --ds-color-band-tile: #1a4b3c;
+    --ds-color-band-edge: #28604e;
+    --ds-color-band-ink: #ffffff;
+    --ds-color-band-ink-muted: #b9dccc;
+  }
+}

@@ -56,6 +56,11 @@ export function siteSchema<I extends z.ZodType>(image: I) {
     description: text(50, 160),
     shareImage: image,
     shareImageAlt: text(1, 200),
+    // The Organization's logo (an SVG with its name) in the header and the
+    // footer, and its icon (a square SVG) in the browser's tab; without them
+    // the design system's logo symbol and the name.
+    logo: image.optional(),
+    icon: image.optional(),
     indexing: z.boolean(),
     callToAction: z
       .strictObject({ title: text(1, 80), text: text(1, 240).optional(), action })
@@ -165,8 +170,13 @@ export function newsSchema<I extends z.ZodType>(image: I) {
 type Out<S extends (image: z.ZodType) => z.ZodType, I> = z.output<ReturnType<S>> & {
   image?: I;
 };
-export type SiteData<I> = Omit<z.output<ReturnType<typeof siteSchema>>, "shareImage"> & {
+export type SiteData<I> = Omit<
+  z.output<ReturnType<typeof siteSchema>>,
+  "shareImage" | "logo" | "icon"
+> & {
   shareImage: I;
+  logo?: I;
+  icon?: I;
 };
 export type ContactsData = z.output<ReturnType<typeof contactsSchema>>;
 export type PageData<I> = Omit<Out<typeof pageSchema, I>, "image"> & { image?: I };

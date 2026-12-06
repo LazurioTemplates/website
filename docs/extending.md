@@ -144,8 +144,16 @@ Adapt the website where a component's properties or a class changed, look at
 the website in the browser in both themes, and open a pull request that names
 the release.
 
+**The website's brand** lies on top of the design system in
+`app/v2/src/styles/brand.css`: fonts (`@font-face`, with their files and
+licences in `app/v2/src/fonts/`) and `--ds-*` colour roles for the light and
+the dark theme, nothing else. `tests/style.test.ts` holds that rule and
+`tests/tokens.test.ts` checks the contrast with the colours it sets. The logo
+and the icon in the browser's tab are `logo` and `icon` in `site.yaml`.
+
 **Another design system** (the Organization's own brand) is the same change
-of the line to its repository ([adoption.md](adoption.md#7-make-it-the-organizations-own)).
+of the line to its repository, with `brand.css` emptied
+([adoption.md](adoption.md#7-make-it-the-organizations-own)).
 A release of this template keeps its own line for the template's design
 system; when it conflicts, keep the Organization's line and take the
 template's code. A module's CI with a private design system is not solved

@@ -6,6 +6,8 @@ legalName: Example s.r.o.
 url: https://www.example.com
 locale: en_GB
 description: Example is a marketing agency in Prague. Brands, campaigns, social media content and performance advertising with results in numbers.
+logo: ./media/logo.svg
+icon: ./media/icon.svg
 shareImage: ./media/share.jpg
 shareImageAlt: The Example wordmark, the sentence Campaigns people notice and two colleagues at a table with designs.
 # false until the website is public at `url`: search engines are asked not to

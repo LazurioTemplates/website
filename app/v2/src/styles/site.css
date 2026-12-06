@@ -13,6 +13,7 @@
   --site-tile-min: 400px;
   --site-fact-min: 180px;
   --site-avatar: 64px;
+  --site-logo-height: 30px;
 }
 
 body {
@@ -102,6 +103,12 @@ h3 {
   gap: var(--ds-space-8);
   color: var(--ds-color-ink);
   text-decoration: none;
+}
+
+.site-logo {
+  display: block;
+  width: auto;
+  height: var(--site-logo-height);
 }
 
 .site-wordmark {

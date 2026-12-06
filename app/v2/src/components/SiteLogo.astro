@@ -1,0 +1,24 @@
+---
+// The Organization's logo from site.yaml (`logo`, an image with its name);
+// without it the design system's logo symbol with the website's name.
+import Logo from "design-system/astro/Logo.astro";
+import type { Site } from "../lib/site";
+
+interface Props {
+  site: Site;
+}
+
+const { site } = Astro.props;
+const { logo, name } = site.settings;
+---
+
+{
+  logo ? (
+    <img class="site-logo" src={logo.src} width={logo.width} height={logo.height} alt={name} />
+  ) : (
+    <>
+      <Logo wordmark={false} size="sm" />
+      <span class="site-wordmark">{name}</span>
+    </>
+  )
+}

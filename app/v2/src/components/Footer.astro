@@ -1,7 +1,7 @@
 ---
-import Logo from "design-system/astro/Logo.astro";
 import { telHref } from "../lib/format";
 import type { Site } from "../lib/site";
+import SiteLogo from "./SiteLogo.astro";
 
 interface Props {
   site: Site;
@@ -18,8 +18,7 @@ const year = new Date().getUTCFullYear();
   <div class="site-container site-footer-inner">
     <div>
       <a class="site-home" href="/" aria-label={t.homeLink(settings.name)}>
-        <Logo wordmark={false} size="sm" />
-        <span class="site-wordmark">{settings.name}</span>
+        <SiteLogo site={site} />
       </a>
       <p>{settings.legalName}</p>
     </div>
