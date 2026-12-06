@@ -1,32 +1,31 @@
 ---
 title: About us
-description: Example is a small team of analysts and developers in Prague. Since 2019 we have helped smaller companies decide by data, not by gut feeling.
+description: Example is a marketing agency in Prague. Fourteen people who design brands, shoot content and measure what campaigns bring.
 menu: main
 order: 20
+image: ../media/team.jpg
+imageAlt: The Example team around a table in a colourful studio, with papers, coffee and colour swatches.
 ---
 
-We founded Example in 2019. We saw how much money companies spend on changes
-nobody knows work: a new website, a discount campaign, another advertising
-channel. We wanted to do it differently: test first, then invest.
+We founded Example in 2019, two of us with one camera and a laptop. Today
+we are fourteen: strategists, designers, copywriters, photographers, editors
+and performance advertising specialists. We work in our own studio in
+Prague.
 
 ## How we work
 
-1. **Hypothesis.** Together we name what you want to improve and how we will
-   know it worked.
-2. **A small test.** We try the change on a part of your customers or on one
-   page. The rest of your sales runs unchanged.
-3. **Measurement.** We compare the result with what would have happened
-   without the change. You see the numbers as we do.
-4. **Decision.** We recommend rolling the change out, adjusting it or
-   stopping it. The decision is always yours.
-
-## Who we are
-
-We are six people: analysts, developers and a project manager. We work from
-our office in Prague and at our clients' across the country.
+1. **Listening.** At the first meeting we find out what you sell, to whom and
+   what does not work for you today.
+2. **The idea.** We propose one thought for the campaign and show it in
+   sketches, not promises.
+3. **Production.** We shoot, film and write in our own studio. You approve
+   the drafts as we go.
+4. **Measurement.** We launch the campaign, watch it every day and once a
+   month show you what it brought.
 
 ## What we do not do
 
-- We do not promise guaranteed growth. We promise you will know what works.
-- We do not buy reviews or ratings.
-- We do not collect more data about your customers than measuring needs.
+- We do not buy followers or reviews.
+- We do not promise a viral video. We promise honest work and numbers you
+  understand.
+- We do not work for two competitors in one field at the same time.

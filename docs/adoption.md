@@ -179,6 +179,17 @@ so in the pull request; the Organization may adopt the design system template
 first. The wordmark beside the logo symbol is the text `name` of
 `data/v2/<language>/site.yaml`.
 
+**The brand of the website** (always): `app/v2/src/styles/brand.css` holds
+Example's fonts and colours on top of the design system, and `site.yaml`
+names Example's `logo` and `icon` in `media/`. With the Organization's own
+design system, empty `brand.css` to its comment (delete the font files in
+`app/v2/src/fonts/` with it), so that the design system's brand shows. Without
+one, put the Organization's colours and fonts into `brand.css` instead (only
+`--ds-*` properties and `@font-face`, fonts with a license that allows it in
+`app/v2/src/fonts/`, recorded in `NOTICE`); the contrast tests check them.
+Replace `logo` and `icon` with the Organization's own files, or delete the two
+lines, and the header shows the design system's logo symbol with the name.
+
 *Known limitation:* an Organization's design system is a private repository,
 and the module's GitHub Actions cannot install it without read access to it
 (Lazurio/LazurioPlatform#915). On an Environment with the person's SSH key it
@@ -202,8 +213,13 @@ one and never copy another company's text or images:
 4. `services/` and `news/`: replace the examples or delete them. A list page
    without items says so; delete the page too when the website will not have
    that list.
-5. `media/`: replace `share.png` with the Organization's own link preview
-   (1200 × 630 px) and delete the example chart.
+5. `media/`: replace `share.jpg` with the Organization's own link preview
+   (1200 × 630 px) and delete Example's photographs with the `image` and
+   `imageAlt` that name them. They are stock photographs of real people and
+   places under the Unsplash License (`NOTICE`) that illustrate an invented
+   company; never present them as the Organization's own team, studio or
+   work. Use the Organization's own photographs, and a person's `photo` only
+   with their consent.
 
 With the `sample` start, keep Example's content in the chosen language and do
 the identity, the language and the look; tell the person that the content is

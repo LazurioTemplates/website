@@ -1,7 +1,8 @@
 # Website
 
-The company website of **Example**, an invented Organization, in Czech and
-English. All content is fictional.
+The website of **Example**, an invented marketing agency, in Czech and
+English. All content is fictional; its photographs are free stock photographs
+from Unsplash under the Unsplash License (see [`NOTICE`](NOTICE)).
 
 A module of Lazurio for the Organization's website: its pages, services,
 news and contacts. People and agents change the website by changing its
@@ -32,10 +33,13 @@ without the person's instruction. LazurioTemplates publishes the template.
   the whole website.
 - The look is the design system
   [`LazurioTemplates/design-system`](https://github.com/LazurioTemplates/design-system)
-  v2.0.0 as a package (`"design-system": "github:LazurioTemplates/design-system#v2.0.0"`):
+  v3.1.1 as a package (`"design-system": "github:LazurioTemplates/design-system#v3.1.1"`):
   its styles, fonts, tokens and components. The Organization's own design
   system, or a newer release, is a change of that one dependency
-  ([`docs/extending.md`](docs/extending.md#the-design-system)).
+  ([`docs/extending.md`](docs/extending.md#the-design-system)). On top of it
+  `app/v2/src/styles/brand.css` gives the example its own brand: the invented
+  agency's fonts (Bricolage Grotesque, DM Sans) and colours, with its logo
+  and icon in `data/v2/<language>/media/`.
 - [`docs/publishing.md`](docs/publishing.md): what the build produces and how
   the website gets onto the internet. Lazurio shows it to the Organization;
   publishing it to the public is a separate step on a hosting of the
@@ -50,12 +54,15 @@ without the person's instruction. LazurioTemplates publishes the template.
 
 - **Pages** from `data/v2/<language>/pages/`, each at the address of its file
   name, in the main menu or the footer as their front matter says. The home
-  page has a headline with buttons, numbers, highlights, the services and the
-  newest news.
-- **Services** (or products) with a card and a page of their own, with a price.
-- **News**, newest first, with drafts that stay off the website.
+  page has a headline with a photograph and buttons, numbers on the deep blue
+  band, highlights, the services and the newest news.
+- **Services** (or products) with a card and a page of their own, each with
+  its picture and price.
+- **News**, newest first, as cards with their picture, with drafts that stay
+  off the website.
 - **Contacts** on their page, in every footer and in the data for search
-  engines: address, e-mail, phone, hours, people and company details.
+  engines: address, e-mail, phone, hours, people with their portrait and
+  company details.
 - **For search engines and link previews**: a title and description on every
   page, canonical addresses, Open Graph and Twitter cards, `sitemap.xml`,
   `robots.txt` and the Organization in schema.org data. Indexing stays off
@@ -63,7 +70,7 @@ without the person's instruction. LazurioTemplates publishes the template.
 - **Accessibility**: one h1 per page, landmarks and a skip link, a menu that
   works with a keyboard and without JavaScript, images with alternative text,
   and colour pairs that reach WCAG AA in the light and dark theme.
-- **Speed**: static pages, the design system's fonts served with the website
+- **Speed**: static pages, the fonts served with the website
   (no other origin), under 1 kB of JavaScript per page (the menu), and images
   converted to WebP in the sizes screens need.
 

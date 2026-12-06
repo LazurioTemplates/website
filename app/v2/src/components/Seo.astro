@@ -33,9 +33,13 @@ const shareAlt = image ? (imageAlt ?? "") : settings.shareImageAlt;
 // favicon is the brand's logo symbol in ink, light and dark.
 const light = color.light.surface;
 const dark = color.dark.surface;
-const favicon = `data:image/svg+xml,${encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${logoSymbol.viewBox}"><style>svg{color:${color.light.ink}}@media (prefers-color-scheme:dark){svg{color:${color.dark.ink}}}</style>${logoSymbol.markup}</svg>`,
-)}`;
+// The website's own icon (site.yaml `icon`) takes its place.
+const favicon =
+  settings.icon?.src ??
+  `data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${logoSymbol.viewBox}"><style>svg{color:${color.light.ink}}@media (prefers-color-scheme:dark){svg{color:${color.dark.ink}}}</style>${logoSymbol.markup}</svg>`,
+  )}`;
+const faviconType = settings.icon && settings.icon.format !== "svg" ? `image/${settings.icon.format}` : "image/svg+xml";
 ---
 
 <meta charset="utf-8" />
@@ -58,7 +62,7 @@ const favicon = `data:image/svg+xml,${encodeURIComponent(
 <meta property="og:image:alt" content={shareAlt} />
 {published && <meta property="article:published_time" content={isoDay(published)} />}
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="icon" href={favicon} type="image/svg+xml" />
+<link rel="icon" href={favicon} type={faviconType} />
 <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 <script is:inline>
   // Without JavaScript the menu stays open (site.css); with it, it collapses

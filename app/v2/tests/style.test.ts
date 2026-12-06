@@ -15,7 +15,43 @@ const components = readdirSync(join(app, "src/components"))
   .map((name) => ({ name, text: readFileSync(join(app, "src/components", name), "utf8") }));
 const COLOUR = /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|lab|lch|color)\(/i;
 
+// The brand (src/styles/brand.css) is the one place of literal colours: it
+// declares fonts and sets the design system's custom properties, nothing else.
+const brand = readFileSync(join(app, "src/styles/brand.css"), "utf8").replace(
+  /\/\*[\s\S]*?\*\//g,
+  "",
+);
+
 describe("styles", () => {
+  test("the brand only declares fonts and sets the design system's properties", () => {
+    const selectors = [...brand.matchAll(/^([^\s{}][^{}]*)\{/gm)].map(([, selector]) =>
+      (selector ?? "").trim().replace(/\s+/g, " "),
+    );
+    for (const selector of selectors) {
+      expect(
+        [
+          "@font-face",
+          ":root",
+          ':root, [data-theme="light"]',
+          '[data-theme="dark"]',
+          "@media (prefers-color-scheme: dark)",
+          ':root:not([data-theme="light"])',
+        ],
+        selector,
+      ).toContain(selector);
+    }
+    const faces = [...brand.matchAll(/@font-face\s*\{([^}]*)\}/g)].map(([, body]) => body ?? "");
+    const rules = brand.replace(/@font-face\s*\{[^}]*\}/g, "");
+    for (const [, property] of rules.matchAll(/^\s*([a-z-]+)\s*:/gm)) {
+      expect(property, property).toStartWith("--ds-");
+    }
+    for (const face of faces) {
+      for (const [, url] of face.matchAll(/url\("([^"]+)"\)/g)) {
+        expect(url, url).toMatch(/^\.\.\/fonts\/[a-z0-9-]+\.woff2$/);
+      }
+    }
+  });
+
   test("no literal colour in the stylesheet or a component", () => {
     const code = css.replace(/\/\*[\s\S]*?\*\//g, "");
     expect(code).not.toMatch(COLOUR);

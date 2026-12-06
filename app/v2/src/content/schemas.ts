@@ -56,6 +56,11 @@ export function siteSchema<I extends z.ZodType>(image: I) {
     description: text(50, 160),
     shareImage: image,
     shareImageAlt: text(1, 200),
+    // The Organization's logo (an SVG with its name) in the header and the
+    // footer, and its icon (a square SVG) in the browser's tab; without them
+    // the design system's logo symbol and the name.
+    logo: image.optional(),
+    icon: image.optional(),
     indexing: z.boolean(),
     callToAction: z
       .strictObject({ title: text(1, 80), text: text(1, 240).optional(), action })
@@ -63,40 +68,44 @@ export function siteSchema<I extends z.ZodType>(image: I) {
   });
 }
 
-export const contactsSchema = z.strictObject({
-  email: z.email(),
-  phone: z.string().regex(/^\+?[0-9 ]{9,20}$/, "a phone number of digits and spaces"),
-  address: z.strictObject({
-    street: text(1, 80),
-    postalCode: text(1, 12),
-    city: text(1, 60),
-    country: text(1, 60),
-  }),
-  hours: z.array(z.strictObject({ days: text(1, 40), time: text(1, 40) })).default([]),
-  // The company's identification: in Czechia IČO (eight digits) and DIČ, in
-  // another country its company and VAT numbers.
-  company: z.strictObject({
-    id: z.string().regex(/^[A-Z0-9][A-Z0-9 -]{3,19}$/, "a company number of digits and letters"),
-    vatId: z
-      .string()
-      .regex(/^[A-Z]{2}[A-Z0-9]{2,13}$/, "a VAT number such as CZ12345678")
-      .optional(),
-    register: text(1, 200).optional(),
-  }),
-  people: z
-    .array(
-      z.strictObject({
-        name: text(1, 80),
-        role: text(1, 80),
-        email: z.email().optional(),
-        phone: z
-          .string()
-          .regex(/^\+?[0-9 ]{9,20}$/)
-          .optional(),
-      }),
-    )
-    .default([]),
-});
+// A person's photo is optional; its alternative text is the person's name.
+export function contactsSchema<I extends z.ZodType>(image: I) {
+  return z.strictObject({
+    email: z.email(),
+    phone: z.string().regex(/^\+?[0-9 ]{9,20}$/, "a phone number of digits and spaces"),
+    address: z.strictObject({
+      street: text(1, 80),
+      postalCode: text(1, 12),
+      city: text(1, 60),
+      country: text(1, 60),
+    }),
+    hours: z.array(z.strictObject({ days: text(1, 40), time: text(1, 40) })).default([]),
+    // The company's identification: in Czechia IČO (eight digits) and DIČ, in
+    // another country its company and VAT numbers.
+    company: z.strictObject({
+      id: z.string().regex(/^[A-Z0-9][A-Z0-9 -]{3,19}$/, "a company number of digits and letters"),
+      vatId: z
+        .string()
+        .regex(/^[A-Z]{2}[A-Z0-9]{2,13}$/, "a VAT number such as CZ12345678")
+        .optional(),
+      register: text(1, 200).optional(),
+    }),
+    people: z
+      .array(
+        z.strictObject({
+          name: text(1, 80),
+          role: text(1, 80),
+          email: z.email().optional(),
+          phone: z
+            .string()
+            .regex(/^\+?[0-9 ]{9,20}$/)
+            .optional(),
+          photo: image.optional(),
+        }),
+      )
+      .default([]),
+  });
+}
 
 export const PAGE_SHOWS = ["services", "news", "contacts"] as const;
 export type PageShows = (typeof PAGE_SHOWS)[number];
@@ -161,10 +170,15 @@ export function newsSchema<I extends z.ZodType>(image: I) {
 type Out<S extends (image: z.ZodType) => z.ZodType, I> = z.output<ReturnType<S>> & {
   image?: I;
 };
-export type SiteData<I> = Omit<z.output<ReturnType<typeof siteSchema>>, "shareImage"> & {
+export type SiteData<I> = Omit<
+  z.output<ReturnType<typeof siteSchema>>,
+  "shareImage" | "logo" | "icon"
+> & {
   shareImage: I;
+  logo?: I;
+  icon?: I;
 };
-export type ContactsData = z.output<typeof contactsSchema>;
+export type ContactsData = z.output<ReturnType<typeof contactsSchema>>;
 export type PageData<I> = Omit<Out<typeof pageSchema, I>, "image"> & { image?: I };
 export type ServiceData<I> = Omit<Out<typeof serviceSchema, I>, "image"> & { image?: I };
 export type NewsData<I> = Omit<Out<typeof newsSchema, I>, "image"> & { image?: I };

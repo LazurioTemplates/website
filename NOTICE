@@ -1,31 +1,66 @@
 Website template of the Lazurio Marketplace, LazurioTemplates/website
 Copyright (c) 2026 Lazurio contributors, licensed under MIT (see LICENSE).
 
-Everything in this repository is covered by the MIT license: the code of the App, the content in data/v2/ in both languages, the
-four images in data/v2/cs/media/ and data/v2/en/media/ (drawn for this
-template), the skills for agents and the screenshots in docs/screenshots/.
+Everything in this repository is covered by the MIT license, except the
+photographs and the fonts below: the code of the App, the content in data/v2/ in both
+languages, the link preview share.jpg as a composition, the logo and the icon of the
+invented agency, the skills for agents and the screenshots in
+docs/screenshots/ as compositions.
 
 The company is invented. "Example", "Example s.r.o.", its wordmark, address,
-company and VAT numbers, register entry, people, services, prices, figures and
-news are fictional; they describe no real company, person or customer. The
-e-mail addresses use example.com, a domain reserved for examples. The license
-covers the files, not a trademark: an Organization that adopts this template
-replaces the fictional company with its own (docs/adoption.md).
+company and VAT numbers, register entry, people, services, prices, figures,
+clients and news are fictional; they describe no real company, person or
+customer.
 
 Third-party material
 --------------------
 
 - Design system. The website depends on the package design-system,
-  LazurioTemplates/design-system v2.0.0
+  LazurioTemplates/design-system v3.1.1
   (https://github.com/LazurioTemplates/design-system), Copyright (c) 2026
   Lazurio contributors, MIT License. It is installed from app/v2/bun.lock and
   is not part of this repository. Its fonts (Inter, Inter Tight, Geist Mono,
   SIL Open Font License 1.1) and icons (Iconoir, MIT) carry their licences in
   the package (app/v1/kit/fonts/, app/v1/kit/licenses/); the static build
   serves the font files with the website.
-- Fonts in images. The text in the images of data/v2/*/media/ was drawn with
-  DejaVu Sans (Bitstream Vera and DejaVu licenses); no font file of it is
-  included.
+- Photographs. The nine photographs in data/v2/cs/media/ and
+  data/v2/en/media/ (the same files under Czech and English names), also
+  shown in share.jpg and in the screenshots, are from Unsplash
+  (https://unsplash.com) under the Unsplash License
+  (https://unsplash.com/license), not under MIT: free to use, copy, modify
+  and distribute, also commercially, without permission or attribution, but
+  not to compile them into a similar or competing image service. They are
+  credited here as a courtesy. The people on them are real people, not
+  Example's staff; the template uses them only to illustrate the invented
+  company, and an Organization that adopts the template deletes them
+  (docs/adoption.md).
+  - studio: Rodrigo Rodrigues | WOLF Λ R T,
+    https://unsplash.com/photos/ITlbzevlInQ
+  - tym / team: Vitaly Gariev, https://unsplash.com/photos/kHOFEdcGm6U
+  - sluzba-znacka / service-brand: Andy Brown,
+    https://unsplash.com/photos/8dgFq8Vbelo
+  - sluzba-kampane / service-campaigns: cody lannom,
+    https://unsplash.com/photos/G95AReIh_Ko
+  - sluzba-obsah / service-content: Izdhan Imran,
+    https://unsplash.com/photos/-FGDZ0Yt5J4
+  - sluzba-vykon / service-performance: Apex Virtual Education,
+    https://unsplash.com/photos/KNQUEQwTCY4
+  - aktualita-studio / news-studio: KOBU Agency,
+    https://unsplash.com/photos/O8AtzoQcnY4
+  - aktualita-prazirna / news-coffee-roastery: With Mahdy,
+    https://unsplash.com/photos/wizWrRZJXSg
+  - aktualita-video / news-video: Sam McGhee,
+    https://unsplash.com/photos/KieCLNzKoBo
+- Fonts of the website's brand. app/v2/src/fonts/ holds Bricolage Grotesque
+  (Copyright 2022 The Bricolage Grotesque Project Authors) and DM Sans
+  (Copyright 2014 The DM Sans Project Authors), both under the SIL Open Font
+  License 1.1, whose texts lie beside them (LICENSE-bricolage-grotesque.txt,
+  LICENSE-dm-sans.txt). They are not covered by MIT; the static build serves
+  them with the website.
+- Logo and link preview. The logo and icon of the invented agency
+  (data/v2/*/media/logo.svg, icon.svg) are outlines of Bricolage Grotesque
+  drawn for this template, and the text of share.jpg is set in it; they are
+  covered by MIT as artwork, the font itself stays under its own license.
 - Dependencies. The App installs its npm dependencies at preparation time
   (app/v2/package.json, app/v2/bun.lock); they are not part of this
   repository and keep their own licenses: Astro (MIT) with its Markdown

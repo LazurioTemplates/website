@@ -44,7 +44,7 @@ words: `grep -rn "<a few words>" data/v2/<language> app/v2/src/lib/texts.ts`.
   ```markdown
   ---
   title: Ceník
-  description: Ceny služeb Example na jednom místě. Audit, experimenty, měření a školení, s tím, co cena obsahuje a co ne.
+  description: Ceny služeb Example na jednom místě. Značka, kampaně, obsah a výkonnostní reklama, s tím, co cena obsahuje a co ne.
   menu: main
   order: 15
   ---
@@ -65,6 +65,10 @@ words: `grep -rn "<a few words>" data/v2/<language> app/v2/src/lib/texts.ts`.
 - **Images** go to `data/v2/<language>/media/`. A page, service or news item names one
   with `image: ../media/<file>` and `imageAlt` (what the image shows, for
   people who do not see it); inside the text `![What it shows](../media/<file>)`.
+  A page's image with a hero stands beside the hero heading, a service's or
+  news item's image is the picture of its card: a photograph in landscape,
+  about 3 : 2 and at least 1600 px wide, with its subject in the middle,
+  because the website cuts it to the frame.
   Use only images the Organization owns or may use, never one found on the
   internet. The build converts and resizes them.
 - **Removing a page**: delete its file and every link to it; `bun run

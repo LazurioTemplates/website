@@ -1,9 +1,9 @@
 ---
+import { Image } from "astro:assets";
 import { render } from "astro:content";
 import type { Site } from "../lib/site";
 import Breadcrumbs from "design-system/astro/Breadcrumbs.astro";
 import CallToAction from "./CallToAction.astro";
-import ContentImage from "./ContentImage.astro";
 
 interface Props {
   site: Site;
@@ -29,18 +29,34 @@ const cta = site.settings.callToAction;
       ]}
     />
   </div>
-  <header class="site-page-header">
-    <h1 class="ds-type-display">{data.title}</h1>
-    <p class="ds-type-lead">{data.summary}</p>
+  <header class:list={["site-page-header", data.image && "site-page-header--split"]}>
+    <div class="site-page-header-text">
+      <h1 class="ds-type-display">{data.title}</h1>
+      <p class="ds-type-lead">{data.summary}</p>
+      {
+        data.price && (
+          <p class="site-price">
+            {t.price}: {data.price}
+          </p>
+        )
+      }
+    </div>
     {
-      data.price && (
-        <p class="site-price">
-          {t.price}: {data.price}
-        </p>
+      data.image && data.imageAlt && (
+        <figure class="site-split-figure">
+          <Image
+            src={data.image}
+            alt={data.imageAlt}
+            widths={[...new Set([480, 800, 1200].map((width) => Math.min(width, data.image?.width ?? width)))]}
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            format="webp"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </figure>
       )
     }
   </header>
-  {data.image && data.imageAlt && <ContentImage src={data.image} alt={data.imageAlt} />}
   <div class="ds-prose">
     <Content />
   </div>

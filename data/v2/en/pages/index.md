@@ -1,36 +1,39 @@
 ---
 title: Home
-description: Example helps smaller companies find out what really helps their online sales. Small first, measured, with a clear result.
+description: Example is a marketing agency in Prague. We design brands, shoot content and launch campaigns whose results you see in numbers.
 hero:
-  eyebrow: Analytics and experiments for smaller companies
-  title: We find out what really helps your sales.
-  lead: We try a new offer, price or page on a small scale first and measure the result. You roll out only what demonstrably pays off.
+  eyebrow: A marketing agency in Prague
+  title: Campaigns people notice.
+  lead: We design your brand, shoot the content and launch the campaign. Every month you then see how many customers it brought you.
   actions:
-    - label: Book a consultation
+    - label: Book a meeting
       href: /contact/
-    - label: Our services
+    - label: What we do
       href: /services/
+image: ../media/studio.jpg
+imageAlt: Two colleagues from Example at a table with designs, behind them a wall of colour and fabric swatches.
 facts:
-  - value: since 2019
-    label: helping companies sell
-  - value: "140"
-    label: experiments evaluated
-  - value: 6 weeks
-    label: a typical experiment
+  - value: "120+"
+    label: campaigns for Czech brands
+  - value: "14"
+    label: people in our own studio
+  - value: 3.4×
+    label: average return on ad spend
 highlights:
-  - title: Data first
-    text: We start from what you already know. We go through your website, orders and customer questions before we suggest any change.
-  - title: Small steps
-    text: Every change is tried on a part of your customers. If it does not work, you have not risked much.
-  - title: A clear result
-    text: At the end you get a number and a recommendation to roll the change out, adjust it or stop it.
+  - title: One strong idea
+    text: Every campaign stands on one thought people remember. We choose the channels and formats only after that.
+  - title: Our own studio
+    text: We shoot the photos and short videos ourselves. Your content is ready in days, not in a month.
+  - title: Results in numbers
+    text: Every month you get an overview of what the campaigns brought and where to put the next pound.
 ---
 
 ## Who we work for
 
-For online shops, manufacturers and service companies that also sell online
-and want to know what brings them customers. Most of our clients have five to
-fifty people and no analyst of their own.
+For brands that want to grow: online shops, cafés and restaurants,
+manufacturers and service companies. Most of our clients have between ten
+and two hundred people and no marketing team of their own, or want to
+strengthen the one they have.
 
-Working together starts with a short free consultation.
-[Write to us](/contact/) about what you need help with.
+The first meeting is free. [Write to us](/contact/) about what you are
+planning.

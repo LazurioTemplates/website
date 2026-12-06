@@ -25,7 +25,7 @@ const site = defineCollection({
 
 const contacts = defineCollection({
   loader: glob({ pattern: "contacts.yaml", base: DATA }),
-  schema: contactsSchema,
+  schema: ({ image }) => contactsSchema(image()),
 });
 
 const pages = defineCollection({

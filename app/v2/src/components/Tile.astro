@@ -1,0 +1,51 @@
+---
+// A card with a picture on top for a service or a news item: the picture,
+// the title as the link of the whole card, its summary and a line at the
+// bottom (a price, a date). The card takes the design system's card surface
+// and ring.
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import Icon from "design-system/astro/Icon.astro";
+
+interface Props {
+  href: string;
+  title: string;
+  summary: string;
+  headingLevel: 2 | 3;
+  image?: ImageMetadata | undefined;
+  imageAlt?: string | undefined;
+}
+
+const { href, title, summary, headingLevel, image, imageAlt } = Astro.props;
+const Heading = `h${headingLevel}` as const;
+const widths = image
+  ? [...new Set([400, 640, 960].map((width) => Math.min(width, image.width)))]
+  : [];
+---
+
+<article class="ds-card site-tile">
+  {
+    image && imageAlt && (
+      <div class="site-tile-image">
+        <Image
+          src={image}
+          alt={imageAlt}
+          widths={widths}
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          format="webp"
+          loading="lazy"
+        />
+      </div>
+    )
+  }
+  <div class="site-tile-body">
+    <Heading class="ds-type-title site-tile-title">
+      <a href={href}>{title}</a>
+    </Heading>
+    <p class="site-quiet">{summary}</p>
+    <p class="ds-type-meta site-tile-foot">
+      <slot name="foot" />
+      <Icon name="arrow-right" class="site-tile-arrow" />
+    </p>
+  </div>
+</article>

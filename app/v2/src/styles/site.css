@@ -9,9 +9,11 @@
 
 /* The website's own geometry, not part of the design system: declared once. */
 :root {
-  --site-card-min: 280px;
+  --site-card-min: 320px;
+  --site-tile-min: 400px;
   --site-fact-min: 180px;
-  --site-date-column: 168px;
+  --site-avatar: 64px;
+  --site-logo-height: 30px;
 }
 
 body {
@@ -78,6 +80,9 @@ h3 {
 /* ---------- Header and navigation ---------- */
 
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   border-bottom: var(--ds-size-border) solid var(--ds-color-line);
   background: var(--ds-color-surface);
   padding-top: env(safe-area-inset-top);
@@ -100,6 +105,12 @@ h3 {
   text-decoration: none;
 }
 
+.site-logo {
+  display: block;
+  width: auto;
+  height: var(--site-logo-height);
+}
+
 .site-wordmark {
   font-family: var(--ds-type-title-font);
   font-size: var(--ds-type-title-size);
@@ -116,17 +127,69 @@ h3 {
   display: none;
 }
 
+.site-header-action {
+  flex: none;
+}
+
 /* ---------- Hero, facts and highlights ---------- */
 
 .site-hero {
   display: grid;
-  gap: var(--ds-space-20);
   max-width: var(--ds-size-measure);
   padding-block: var(--ds-space-96) var(--ds-space-64);
 }
 
-.site-eyebrow {
+.site-hero--image {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--ds-space-64);
+  max-width: none;
+  padding-block: var(--ds-space-64);
+}
+
+.site-hero-text {
+  display: grid;
+  align-content: center;
+  gap: var(--ds-space-20);
+}
+
+.site-hero-text > * {
   margin: 0;
+}
+
+.site-hero-figure {
+  margin: 0;
+}
+
+.site-hero-figure img {
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-lifted);
+}
+
+/* A small pill above the hero heading, with a dot of the accent. */
+.site-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--ds-space-8);
+  padding: var(--ds-space-4) var(--ds-space-12);
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-color-accent-soft);
+  color: var(--ds-color-accent-strong);
+  font-size: var(--ds-type-label-size);
+  font-weight: var(--ds-type-label-weight);
+  line-height: var(--ds-type-label-leading);
+}
+
+.site-eyebrow::before {
+  content: "";
+  width: var(--ds-space-8);
+  height: var(--ds-space-8);
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-color-accent);
 }
 
 .site-actions {
@@ -136,43 +199,49 @@ h3 {
   margin: var(--ds-space-12) 0 0;
 }
 
+/* The facts on the deep band: the brand's one large colour surface. */
 .site-facts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--site-fact-min)), 1fr));
-  gap: var(--ds-space-24);
+  gap: var(--ds-space-32);
   margin: 0 0 var(--ds-space-64);
-  padding-top: var(--ds-space-24);
-  border-top: var(--ds-size-border) solid var(--ds-color-line);
+  padding: var(--ds-space-40) var(--ds-space-48);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-color-band);
+  color: var(--ds-color-band-ink);
 }
 
 .site-fact {
   display: flex;
   flex-direction: column-reverse;
-  gap: var(--ds-space-4);
+  gap: var(--ds-space-8);
 }
 
 .site-fact dd {
   margin: 0;
   font-family: var(--ds-type-display-font);
-  font-size: var(--ds-type-display-size);
+  font-size: var(--ds-type-hero-size);
   font-weight: var(--ds-type-display-weight);
-  line-height: var(--ds-type-display-leading);
-  letter-spacing: var(--ds-type-display-tracking);
+  line-height: var(--ds-type-hero-leading);
+  letter-spacing: var(--ds-type-hero-tracking);
   font-variant-numeric: tabular-nums;
 }
 
 .site-fact dt {
-  color: var(--ds-color-ink-muted);
-  font-size: var(--ds-type-meta-size);
+  color: var(--ds-color-band-ink-muted);
+  font-size: var(--ds-type-body-size);
+  line-height: var(--ds-type-body-leading);
 }
 
+/* Highlights, numbered 01, 02, 03 in the accent. */
 .site-highlights {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--site-card-min)), 1fr));
-  gap: var(--ds-space-24);
+  gap: var(--ds-space-32);
   margin: 0 0 var(--ds-space-64);
   padding: 0;
   list-style: none;
+  counter-reset: site-highlight;
 }
 
 .site-highlights li {
@@ -180,7 +249,16 @@ h3 {
   align-content: start;
   gap: var(--ds-space-8);
   padding-top: var(--ds-space-16);
-  border-top: var(--ds-size-indicator) solid var(--ds-color-ink);
+  border-top: var(--ds-size-border) solid var(--ds-color-line-strong);
+  counter-increment: site-highlight;
+}
+
+.site-highlights li::before {
+  content: counter(site-highlight, decimal-leading-zero);
+  color: var(--ds-color-accent-strong);
+  font-size: var(--ds-type-label-size);
+  font-weight: var(--ds-type-label-weight);
+  font-variant-numeric: tabular-nums;
 }
 
 .site-highlights h2 {
@@ -196,8 +274,34 @@ h3 {
   padding-block: var(--ds-space-64) var(--ds-space-32);
 }
 
-.site-page-header > * {
+.site-page-header > *,
+.site-page-header-text > * {
   margin: 0;
+}
+
+.site-page-header--split {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--ds-space-48);
+  max-width: none;
+}
+
+.site-page-header-text {
+  display: grid;
+  align-content: start;
+  gap: var(--ds-space-16);
+}
+
+.site-split-figure {
+  margin: 0;
+}
+
+.site-split-figure img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-lifted);
 }
 
 .site-page-header + .site-section {
@@ -223,6 +327,45 @@ h3 {
   font-weight: var(--ds-type-label-weight);
 }
 
+/* ---------- People ---------- */
+
+/* People to talk to, with their portrait or initials in a circle. */
+.ds-card.site-person {
+  gap: var(--ds-space-16);
+}
+
+.site-person-photo {
+  display: grid;
+  place-items: center;
+  width: var(--site-avatar);
+  height: var(--site-avatar);
+  border-radius: var(--ds-radius-pill);
+  object-fit: cover;
+}
+
+.site-person-initials {
+  background: var(--ds-color-accent-soft);
+  color: var(--ds-color-accent-strong);
+  font-family: var(--ds-type-title-font);
+  font-size: var(--ds-type-title-size);
+  font-weight: var(--ds-type-title-weight);
+  letter-spacing: var(--ds-type-title-tracking);
+}
+
+.site-person-text {
+  display: grid;
+  gap: var(--ds-space-4);
+  min-width: 0;
+}
+
+.site-person-text > * {
+  margin: 0;
+}
+
+.site-person-text .ds-card__description {
+  margin-bottom: var(--ds-space-8);
+}
+
 /* ---------- Grids of cards ---------- */
 
 .site-grid {
@@ -242,19 +385,108 @@ h3 {
   flex: 1;
 }
 
-.site-grid .ds-card__footer {
-  align-items: center;
-  justify-content: space-between;
-  margin-top: auto;
-  padding-top: var(--ds-space-16);
-}
-
 .site-grid .ds-card__body p {
   margin: 0 0 var(--ds-space-8);
 }
 
-.site-card-price {
-  margin-right: auto;
+/* Services take two wide columns: their pictures are the website's best. */
+.site-grid--wide {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--site-tile-min)), 1fr));
+  gap: var(--ds-space-24);
+}
+
+/* A card with its picture on top; the title's link covers the whole card. */
+.ds-card.site-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  transition: box-shadow var(--ds-duration-base) var(--ds-ease-standard);
+}
+
+.site-tile-image {
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--ds-color-surface-muted);
+}
+
+.site-tile-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale var(--ds-duration-slow) var(--ds-ease-out);
+}
+
+.site-tile-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--ds-space-8);
+  padding: var(--ds-space-24);
+}
+
+.site-tile-title {
+  margin: 0;
+}
+
+.site-tile-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-tile-title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.site-tile-title a:focus-visible {
+  outline: none;
+}
+
+.site-tile:has(.site-tile-title a:focus-visible) {
+  outline: var(--ds-size-focus-width) solid var(--ds-color-focus);
+  outline-offset: var(--ds-size-focus-offset);
+}
+
+.site-tile-body > .site-tile-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-12);
+  margin: auto 0 0;
+  padding-top: var(--ds-space-16);
+  color: var(--ds-color-ink-muted);
+}
+
+.site-tile-arrow {
+  flex: none;
+  color: var(--ds-color-ink);
+  transition: translate var(--ds-duration-fast) var(--ds-ease-out);
+}
+
+@media (hover: hover) {
+  .ds-card.site-tile:hover {
+    box-shadow: var(--ds-shadow-ring), var(--ds-shadow-lifted);
+  }
+
+  .site-tile:hover .site-tile-image img {
+    scale: 1.04;
+  }
+
+  .site-tile:hover .site-tile-arrow {
+    translate: var(--ds-space-4) 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-card.site-tile,
+  .site-tile-image img,
+  .site-tile-arrow {
+    transition: none;
+  }
 }
 
 .site-pairs {
@@ -288,30 +520,6 @@ address {
   font-style: normal;
 }
 
-/* ---------- News ---------- */
-
-.site-news {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.site-news-item {
-  display: grid;
-  grid-template-columns: var(--site-date-column) minmax(0, 1fr);
-  gap: var(--ds-space-8) var(--ds-space-24);
-  padding-block: var(--ds-space-24);
-  border-top: var(--ds-size-border) solid var(--ds-color-line);
-}
-
-.site-news-title {
-  margin: 0 0 var(--ds-space-8);
-}
-
-.site-news-title a {
-  text-decoration: none;
-}
-
 /* ---------- Images ---------- */
 
 .site-figure {
@@ -324,6 +532,19 @@ address {
   border-radius: var(--ds-radius-md);
 }
 
+.site-figure--wide {
+  max-width: none;
+  margin-bottom: var(--ds-space-48);
+}
+
+.site-figure--wide img {
+  width: 100%;
+  aspect-ratio: 21 / 9;
+  object-fit: cover;
+  border: 0;
+  border-radius: var(--ds-radius-lg);
+}
+
 /* ---------- Call to action ---------- */
 
 .site-cta {
@@ -333,13 +554,23 @@ address {
   justify-content: space-between;
   gap: var(--ds-space-24);
   margin-block: var(--ds-space-64);
-  padding: var(--ds-space-48) var(--ds-space-40);
+  padding: var(--ds-space-64) var(--ds-space-48);
   border-radius: var(--ds-radius-lg);
-  background: var(--ds-color-surface-muted);
+  background: var(--ds-color-accent-soft);
+}
+
+.site-cta > div {
+  max-width: var(--ds-size-measure);
 }
 
 .site-cta h2 {
   margin: 0 0 var(--ds-space-8);
+}
+
+/* The light blue surface keeps the lead in the ink for its contrast. */
+.site-cta .ds-type-lead {
+  margin: 0;
+  color: var(--ds-color-ink);
 }
 
 /* ---------- Footer ---------- */
@@ -388,6 +619,20 @@ address {
 /* ---------- Below the design system's lg breakpoint ---------- */
 
 @media (max-width: 1024px) {
+  .site-header-action {
+    display: none;
+  }
+
+  .site-hero--image,
+  .site-page-header--split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ds-space-40);
+  }
+
+  .site-hero-figure img {
+    aspect-ratio: 16 / 10;
+  }
+
   :root.js .site-menu-button {
     display: inline-flex;
     margin-left: auto;
@@ -421,11 +666,22 @@ address {
     line-height: var(--ds-type-display-leading);
   }
 
-  .site-news-item {
-    grid-template-columns: minmax(0, 1fr);
+  .site-hero--image {
+    padding-block: var(--ds-space-32) var(--ds-space-48);
+  }
+
+  .site-hero-figure img,
+  .site-split-figure img,
+  .site-figure--wide img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .site-facts {
+    gap: var(--ds-space-24);
+    padding: var(--ds-space-32) var(--ds-space-24);
   }
 
   .site-cta {
-    padding: var(--ds-space-24);
+    padding: var(--ds-space-32) var(--ds-space-24);
   }
 }

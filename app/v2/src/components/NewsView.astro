@@ -37,7 +37,7 @@ const listPath = site.lists.news?.path ?? "/";
       </p>
       <p class="ds-type-lead">{data.summary}</p>
     </header>
-    {data.image && data.imageAlt && <ContentImage src={data.image} alt={data.imageAlt} />}
+    {data.image && data.imageAlt && <ContentImage src={data.image} alt={data.imageAlt} wide />}
     <div class="ds-prose">
       <Content />
     </div>

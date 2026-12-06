@@ -9,18 +9,21 @@ address:
   country: Česko
 hours:
   - days: Pondělí až čtvrtek
-    time: 9.00–17.00
+    time: 9.00–18.00
   - days: Pátek
-    time: 9.00–14.00
+    time: 9.00–16.00
 company:
   id: "00000000"
   vatId: CZ00000000
   register: Společnost je zapsaná v obchodním rejstříku vedeném Městským soudem v Praze, oddíl C, vložka 000000.
 people:
   - name: Jana Příkladová
-    role: Nové zakázky a nabídky
+    role: Nové spolupráce a nabídky
     email: jana.prikladova@example.com
     phone: +420 123 456 780
+  - name: Klára Vzorová
+    role: Kreativní ředitelka
+    email: klara.vzorova@example.com
   - name: Petr Ukázka
-    role: Běžící projekty a měření
+    role: Běžící kampaně a přehledy
     email: petr.ukazka@example.com

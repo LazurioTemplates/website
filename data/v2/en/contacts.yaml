@@ -9,18 +9,21 @@ address:
   country: Czech Republic
 hours:
   - days: Monday to Thursday
-    time: 9:00–17:00
+    time: 9:00–18:00
   - days: Friday
-    time: 9:00–14:00
+    time: 9:00–16:00
 company:
   id: "00000000"
   vatId: CZ00000000
   register: Registered in the Commercial Register kept by the Municipal Court in Prague, section C, file 000000.
 people:
   - name: Jana Příkladová
-    role: New projects and quotes
+    role: New clients and proposals
     email: jana.prikladova@example.com
     phone: +420 123 456 780
+  - name: Klára Vzorová
+    role: Creative director
+    email: klara.vzorova@example.com
   - name: Petr Ukázka
-    role: Running projects and measurement
+    role: Running campaigns and reports
     email: petr.ukazka@example.com

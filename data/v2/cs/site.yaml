@@ -5,15 +5,17 @@ legalName: Example s.r.o.
 # link previews and the sitemap use it (docs/publishing.md).
 url: https://www.example.com
 locale: cs_CZ
-description: Example pomáhá menším firmám ověřit, co jejich online prodeji opravdu pomáhá. Audit, malé experimenty, měření a školení týmu.
-shareImage: ./media/share.png
-shareImageAlt: Značka Example a věta Ověříme, co vašemu prodeji opravdu pomáhá.
+description: Example je marketingová agentura z Prahy. Značka, kampaně, obsah pro sociální sítě a výkonnostní reklama s výsledky v číslech.
+logo: ./media/logo.svg
+icon: ./media/icon.svg
+shareImage: ./media/share.jpg
+shareImageAlt: Značka Example, věta Kampaně, kterých si lidé všimnou, a dvě kolegyně u stolu s návrhy.
 # false until the website is public at `url`: search engines are asked not to
 # index it (robots.txt and the robots meta tag).
 indexing: false
 callToAction:
-  title: Chcete vědět, co by pomohlo vašemu prodeji?
-  text: První konzultace je zdarma a zabere půl hodiny. Řekneme vám, kde začít a co to bude stát.
+  title: Chystáte něco, o čem by se mělo mluvit?
+  text: Na první schůzce zdarma zjistíme, co potřebujete. Do týdne vám pošleme návrh s cenou a termínem.
   action:
-    label: Domluvit konzultaci
+    label: Domluvit schůzku
     href: /kontakt/

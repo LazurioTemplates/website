@@ -1,6 +1,9 @@
 ---
 // The opening of a page in the design system's type roles: the hero heading,
-// the lead and at most one primary action (the first).
+// the lead and at most one primary action (the first). With the page's image
+// the hero is split: the words on one side, the picture on the other.
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
 import Button from "design-system/astro/Button.astro";
 import type { PageData } from "../content/schemas";
 import type { Site } from "../lib/site";
@@ -8,29 +11,52 @@ import type { Site } from "../lib/site";
 interface Props {
   site: Site;
   hero: NonNullable<PageData<unknown>["hero"]>;
+  image?: ImageMetadata | undefined;
+  imageAlt?: string | undefined;
 }
 
-const { site, hero } = Astro.props;
+const { site, hero, image, imageAlt } = Astro.props;
+const widths = image
+  ? [...new Set([480, 800, 1200, 1600].map((width) => Math.min(width, image.width)))]
+  : [];
 ---
 
-<div class="site-hero">
-  {hero.eyebrow && <p class="ds-type-meta site-eyebrow">{hero.eyebrow}</p>}
-  <h1 class="ds-type-hero">{hero.title}</h1>
-  {hero.lead && <p class="ds-type-lead">{hero.lead}</p>}
+<div class:list={["site-hero", image && "site-hero--image"]}>
+  <div class="site-hero-text">
+    {hero.eyebrow && <p class="site-eyebrow">{hero.eyebrow}</p>}
+    <h1 class="ds-type-hero">{hero.title}</h1>
+    {hero.lead && <p class="ds-type-lead">{hero.lead}</p>}
+    {
+      hero.actions.length > 0 && (
+        <p class="site-actions">
+          {hero.actions.map((action, index) => (
+            <Button
+              href={action.href}
+              variant={index === 0 ? "primary" : "secondary"}
+              size="lg"
+              iconEnd={index === 0 ? "arrow-right" : undefined}
+              locale={site.language}
+            >
+              {action.label}
+            </Button>
+          ))}
+        </p>
+      )
+    }
+  </div>
   {
-    hero.actions.length > 0 && (
-      <p class="site-actions">
-        {hero.actions.map((action, index) => (
-          <Button
-            href={action.href}
-            variant={index === 0 ? "primary" : "secondary"}
-            size="lg"
-            locale={site.language}
-          >
-            {action.label}
-          </Button>
-        ))}
-      </p>
+    image && imageAlt && (
+      <figure class="site-hero-figure">
+        <Image
+          src={image}
+          alt={imageAlt}
+          widths={widths}
+          sizes="(max-width: 1024px) 100vw, 50vw"
+          format="webp"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </figure>
     )
   }
 </div>

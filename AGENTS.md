@@ -22,7 +22,9 @@ The website speaks one language, named in `data/v2/language.yaml` (`cs` or
 | The website's name, public address, description, link preview, call to action | `data/v2/<language>/site.yaml` | `edit-page` |
 | An image | `data/v2/<language>/media/` and the file that names it | `edit-page` |
 | A word of the interface itself (Menu, Všechny služby, All news) | `app/v2/src/lib/texts.ts`, in both languages | |
-| Colours, type, spacing, components | the design system, never here (see Design system) | |
+| The website's colours and fonts | `app/v2/src/styles/brand.css` (see Design system) | |
+| The logo and the icon in the browser's tab | `data/v2/<language>/media/` and `logo`, `icon` in `site.yaml` | `edit-page` |
+| Spacing, components, type roles | the design system, never here (see Design system) | |
 | A new kind of content, a new section of a page, a new layout | `app/v2/src/` (code, with its tests) | |
 
 The skills are in `.agents/skills/` (Codex) and `.claude/skills/` (Claude
@@ -109,7 +111,7 @@ hosting serve, so check the build before the pull request.
 
 The website takes its look from the design system as a package: the
 dependency `design-system` in `app/v2/package.json`, a Git dependency on a
-released tag (today `github:LazurioTemplates/design-system#v2.0.0`), locked in
+released tag (today `github:LazurioTemplates/design-system#v3.1.1`), locked in
 `bun.lock` with its commit and checksum (Lazurio Module Standard: a design
 system's assets come as a dependency on its package, never by a relative
 path).
@@ -129,10 +131,18 @@ path).
   colour, another custom property and a px value outside the website's own
   geometry block. A missing colour, size, component or rule is proposed to
   the design system itself.
+- The website's brand lies on top of the design system in
+  `app/v2/src/styles/brand.css`, imported after the design system's styles:
+  its fonts (`@font-face`, files in `app/v2/src/fonts/` with their licence)
+  and colours, and nothing else than `--ds-*` properties. It is the one place
+  of literal colours; the tests check that and the contrast of every pair the
+  website draws with them, in both themes. The logo and the icon are content:
+  `logo` and `icon` in `site.yaml`. In the template it is the brand of
+  Example, the invented agency.
 - A newer release, or the Organization's own design system in place of the
   template's, is a change of that one dependency line, `bun install` and a
-  pull request (`docs/extending.md`). That is how the brand of the website
-  changes.
+  pull request (`docs/extending.md`); with its own design system the
+  Organization empties `brand.css`, so that the design system's brand shows.
 
 ## Lazurio Module Standard
 

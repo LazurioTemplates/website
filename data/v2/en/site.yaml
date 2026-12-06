@@ -5,15 +5,17 @@ legalName: Example s.r.o.
 # link previews and the sitemap use it (docs/publishing.md).
 url: https://www.example.com
 locale: en_GB
-description: Example helps smaller companies find out what really helps their online sales. Sales audits, small experiments, measurement and team training.
-shareImage: ./media/share.png
-shareImageAlt: The Example wordmark and the sentence We find out what really helps your sales.
+description: Example is a marketing agency in Prague. Brands, campaigns, social media content and performance advertising with results in numbers.
+logo: ./media/logo.svg
+icon: ./media/icon.svg
+shareImage: ./media/share.jpg
+shareImageAlt: The Example wordmark, the sentence Campaigns people notice and two colleagues at a table with designs.
 # false until the website is public at `url`: search engines are asked not to
 # index it (robots.txt and the robots meta tag).
 indexing: false
 callToAction:
-  title: Want to know what would help your sales?
-  text: The first consultation is free and takes half an hour. We tell you where to start and what it will cost.
+  title: Planning something people should talk about?
+  text: At a free first meeting we find out what you need. Within a week we send you a proposal with the price and dates.
   action:
-    label: Book a consultation
+    label: Book a meeting
     href: /contact/

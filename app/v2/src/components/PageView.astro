@@ -9,9 +9,10 @@ import Hero from "./Hero.astro";
 import NewsList from "./NewsList.astro";
 import ServiceGrid from "./ServiceGrid.astro";
 
-// A page of data/v2/<language>/pages/: its hero or title, facts, highlights
-// and text, then the list it shows (services, news or contacts). The home
-// page adds the services and the newest news by itself.
+// A page of data/v2/<language>/pages/: its hero (with the page's image beside
+// it) or its title (with the image below it), facts on the deep band,
+// highlights and text, then the list it shows (services, news or contacts).
+// The home page adds the services and the newest news by itself.
 interface Props {
   site: Site;
   entry: Site["home"];
@@ -30,7 +31,7 @@ const cta = site.settings.callToAction;
 <div class="site-container">
   {
     data.hero ? (
-      <Hero site={site} hero={data.hero} />
+      <Hero site={site} hero={data.hero} image={data.image} imageAlt={data.imageAlt} />
     ) : (
       <header class="site-page-header">
         <h1 class="ds-type-display">{data.title}</h1>
@@ -64,7 +65,7 @@ const cta = site.settings.callToAction;
     )
   }
 
-  {data.image && data.imageAlt && <ContentImage src={data.image} alt={data.imageAlt} />}
+  {!data.hero && data.image && data.imageAlt && <ContentImage src={data.image} alt={data.imageAlt} wide />}
 
   {
     hasBody && (
@@ -77,7 +78,7 @@ const cta = site.settings.callToAction;
   {
     data.shows === "services" && (
       <section class="site-section" aria-labelledby="services-list">
-        <h2 id="services-list" class="site-visually-hidden">
+        <h2 id="services-list" class="ds-visually-hidden">
           {t.servicesList}
         </h2>
         <ServiceGrid site={site} services={site.services} headingLevel={2} />
@@ -87,10 +88,10 @@ const cta = site.settings.callToAction;
   {
     data.shows === "news" && (
       <section class="site-section" aria-labelledby="news-list">
-        <h2 id="news-list" class="site-visually-hidden">
+        <h2 id="news-list" class="ds-visually-hidden">
           {t.newsList}
         </h2>
-        <NewsList site={site} news={site.news} />
+        <NewsList site={site} news={site.news} headingLevel={2} />
       </section>
     )
   }
@@ -129,7 +130,7 @@ const cta = site.settings.callToAction;
             </Button>
           )}
         </div>
-        <NewsList site={site} news={latest} />
+        <NewsList site={site} news={latest} headingLevel={3} />
       </section>
     )
   }

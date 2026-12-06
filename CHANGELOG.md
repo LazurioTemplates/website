@@ -5,6 +5,62 @@ version is independent of the App generation (`docs/extending.md`).
 
 ## Unreleased
 
+## 0.5.0 — 2026-12-06
+
+The example website becomes the website of a marketing agency with a brand
+of its own and photographs, on the design system 3.
+
+### What people see
+
+- **Example is a marketing agency.** New example content in Czech and
+  English: brand and identity, creative campaigns, social media and content,
+  performance marketing; an about page with the team; three news items; three
+  people to talk to.
+- **Photographs.** The home page opens with a photograph beside the heading,
+  services and news are cards with their picture, a service has its picture
+  beside its heading, a news item and the about page have a wide one, and the
+  people on the contact page have a circle with their portrait or initials.
+  The photographs are free stock photographs from Unsplash under the
+  Unsplash License, not MIT (`NOTICE`).
+- **A brand of its own.** Example has a logo ("example." with a coral dot)
+  and an icon in the browser's tab, headings in Bricolage Grotesque and text
+  in DM Sans, coral as the accent, deep green for the band of numbers and the
+  buttons, a warm paper background and a peach call to action.
+- **Layout.** The numbers stand on the deep band, the highlights are
+  numbered in the accent, the header is sticky with the call to action beside
+  the menu on a wide screen, and the call to action closes the page.
+- **Fixed:** the headings "Přehled služeb" and "Přehled aktualit" ("All our
+  services", "All news items") are for screen readers only, as they were
+  meant to be; they showed on the services and news pages because their class
+  did not exist.
+
+### For whoever takes it
+
+- `"design-system": "github:LazurioTemplates/design-system#v3.1.1"` instead of
+  v2.0.0. Nothing changes in a module's own files; an Organization with its
+  own design system keeps its dependency.
+- New: the website's brand on top of the design system,
+  `app/v2/src/styles/brand.css` (fonts and `--ds-*` colours only, with their
+  contrast tested) and the fonts in `app/v2/src/fonts/`. An adopted module
+  with its own design system empties `brand.css` after the merge, so that its
+  design system's brand shows; one without keeps it or puts its own colours
+  there (`docs/adoption.md`, step 7).
+- New, optional: `logo` and `icon` in `site.yaml`; without them the header
+  shows the design system's logo symbol with the name, as before.
+- New, optional: a person's `photo` in `contacts.yaml`. A page's `image` with
+  a hero now stands beside the hero heading; without a hero it is a wide
+  picture below the title. Existing content builds as it is.
+- The example content in `data/v2/` is new, with new file names. When an
+  adopted module with its own content merges this release, the merge adds
+  Example's new services, news and photographs to its `data/v2/`: delete them
+  before the pull request (`git diff --name-only --diff-filter=A HEAD^1 HEAD
+  -- data/v2` lists them) and keep the module's own content, as
+  `docs/extending.md` says. `bun run check` then passes as before.
+- The link preview of the example is `media/share.jpg` instead of
+  `media/share.png` (`docs/adoption.md`, step 7).
+- An adopted module never keeps Example's photographs: they show real people
+  as an invented company's staff (`docs/adoption.md`, step 7).
+
 ## 0.4.0 — 2026-11-30
 
 ### For whoever runs it
