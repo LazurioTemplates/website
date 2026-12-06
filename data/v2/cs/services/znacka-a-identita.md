@@ -5,7 +5,7 @@ description: Značka a vizuální identita od Example. Logo, barvy, písmo a tó
 order: 10
 price: od 120 000 Kč bez DPH
 image: ../media/sluzba-znacka.jpg
-imageAlt: Vizitky, vzorníky barev v tmavě modré, pískové a cihlové, papírová taška a skicák s návrhy loga.
+imageAlt: Pracovní stůl se vzorníky barev, fixami a skicami tvarů vedle klávesnice.
 ---
 
 ## Co dostanete

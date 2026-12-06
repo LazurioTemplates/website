@@ -21,12 +21,9 @@ people:
     role: New clients and proposals
     email: jana.prikladova@example.com
     phone: +420 123 456 780
-    photo: ./media/jana-prikladova.jpg
   - name: Klára Vzorová
     role: Creative director
     email: klara.vzorova@example.com
-    photo: ./media/klara-vzorova.jpg
   - name: Petr Ukázka
     role: Running campaigns and reports
     email: petr.ukazka@example.com
-    photo: ./media/petr-ukazka.jpg

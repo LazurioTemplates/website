@@ -5,7 +5,7 @@ description: Kreativní kampaně od Example. Nápad, fotky a video z vlastního 
 order: 20
 price: od 180 000 Kč bez DPH
 image: ../media/sluzba-kampane.jpg
-imageAlt: Prosvětlený plakát kampaně s modrými a cihlovými tvary na zastávce za soumraku, kolem procházejí lidé.
+imageAlt: Focení ve studiu s bílým pozadím. Fotograf fotí muže, kolegové u světel se dívají.
 ---
 
 ## Co dostanete

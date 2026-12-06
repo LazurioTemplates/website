@@ -4,7 +4,7 @@ description: Example is a marketing agency in Prague. Fourteen people who design
 menu: main
 order: 20
 image: ../media/team.jpg
-imageAlt: The Example team in the studio around a large wooden table, some sitting on its edge and laughing.
+imageAlt: The Example team around a table in a colourful studio, with papers, coffee and colour swatches.
 ---
 
 We founded Example in 2019, two of us with one camera and a laptop. Today

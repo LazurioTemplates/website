@@ -4,7 +4,7 @@ description: Example je marketingová agentura z Prahy. Čtrnáct lidí, kteří
 menu: main
 order: 20
 image: ../media/tym.jpg
-imageAlt: Tým Example ve studiu kolem velkého dřevěného stolu, někteří sedí na jeho kraji a smějí se.
+imageAlt: Tým Example kolem stolu v barevném studiu, s papíry, kávou a vzorníky barev.
 ---
 
 Example jsme založili v roce 2019 ve dvou, s jedním fotoaparátem

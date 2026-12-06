@@ -19,12 +19,17 @@ photographs, in the look of Lazurio's design system 3.
 - **Photographs.** The home page opens with a photograph beside the heading,
   services and news are cards with their picture, a service has its picture
   beside its heading, a news item and the about page have a wide one, and the
-  people on the contact page have their portrait. The photographs were
-  generated for the template and show no real person or place (`NOTICE`).
+  people on the contact page have a circle with their portrait or initials.
+  The photographs are free stock photographs from Unsplash under the
+  Unsplash License, not MIT (`NOTICE`).
 - **Lazurio's look.** The numbers stand on the deep blue band, the highlights
   are numbered in the accent, the header is sticky with the call to action
   beside the menu on a wide screen, and the call to action closes the page on
   a light blue surface.
+- **Fixed:** the headings "Přehled služeb" and "Přehled aktualit" ("All our
+  services", "All news items") are for screen readers only, as they were
+  meant to be; they showed on the services and news pages because their class
+  did not exist.
 
 ### For whoever takes it
 
@@ -42,6 +47,8 @@ photographs, in the look of Lazurio's design system 3.
   `docs/extending.md` says. `bun run check` then passes as before.
 - The link preview of the example is `media/share.jpg` instead of
   `media/share.png` (`docs/adoption.md`, step 7).
+- An adopted module never keeps Example's photographs: they show real people
+  as an invented company's staff (`docs/adoption.md`, step 7).
 
 ## 0.4.0 — 2026-11-30
 

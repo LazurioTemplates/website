@@ -5,7 +5,7 @@ description: Sociální sítě a obsah od Example. Měsíční plán, fotky a kr
 order: 30
 price: od 45 000 Kč měsíčně bez DPH
 image: ../media/sluzba-obsah.jpg
-imageAlt: Ruce drží telefon na stabilizátoru a natáčejí keramický šálek kávy na prostřeném stole.
+imageAlt: Telefon na stabilizátoru natáčí moře a lodě při růžovém západu slunce.
 ---
 
 ## Co dostanete

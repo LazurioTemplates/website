@@ -11,6 +11,14 @@ interface Props {
 const { site } = Astro.props;
 const { contacts } = site;
 const t = site.texts;
+// Without a photo a person is shown by their initials: Jana Příkladová, JP.
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((part) => part[0]?.toUpperCase() ?? "")
+    .slice(0, 2)
+    .join("");
 ---
 
 <ul class="site-grid" role="list">
@@ -57,16 +65,20 @@ const t = site.texts;
         {contacts.people.map((person) => (
           <li>
             <article class="ds-card site-person">
-              {person.photo && (
+              {person.photo ? (
                 <Image
                   class="site-person-photo"
                   src={person.photo}
                   alt={person.name}
-                  widths={[...new Set([400, 800].map((width) => Math.min(width, person.photo?.width ?? width)))]}
-                  sizes="(max-width: 640px) 100vw, 400px"
+                  widths={[...new Set([96, 192].map((width) => Math.min(width, person.photo?.width ?? width)))]}
+                  sizes="96px"
                   format="webp"
                   loading="lazy"
                 />
+              ) : (
+                <span class="site-person-photo site-person-initials" aria-hidden="true">
+                  {initials(person.name)}
+                </span>
               )}
               <div class="site-person-text">
                 <h3 class="ds-card__title">{person.name}</h3>

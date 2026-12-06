@@ -3,7 +3,7 @@ title: "A new service: short videos for social media"
 date: 2026-10-20
 summary: One shooting day in our studio or at your place, and within a week ten finished videos with subtitles, ready to publish.
 image: ../media/news-video.jpg
-imageAlt: A short video shoot. A woman speaks to a camera on a tripod, a ring light beside her and a colleague holding a boom microphone.
+imageAlt: A camera with a monitor films an interview with a person sitting in front of bookshelves.
 ---
 
 Short videos now reach more people on social media than photos or longer

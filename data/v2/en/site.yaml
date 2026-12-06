@@ -7,7 +7,7 @@ url: https://www.example.com
 locale: en_GB
 description: Example is a marketing agency in Prague. Brands, campaigns, social media content and performance advertising with results in numbers.
 shareImage: ./media/share.jpg
-shareImageAlt: The Example team in the studio over campaign designs and the sentence Campaigns people notice.
+shareImageAlt: The Example wordmark, the sentence Campaigns people notice and two colleagues at a table with designs.
 # false until the website is public at `url`: search engines are asked not to
 # index it (robots.txt and the robots meta tag).
 indexing: false

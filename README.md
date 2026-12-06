@@ -1,8 +1,8 @@
 # Website
 
 The website of **Example**, an invented marketing agency, in Czech and
-English. All content is fictional, and its photographs were generated for the
-template: they show people and places that do not exist.
+English. All content is fictional; its photographs are free stock photographs
+from Unsplash under the Unsplash License (see [`NOTICE`](NOTICE)).
 
 A module of Lazurio for the Organization's website: its pages, services,
 news and contacts. People and agents change the website by changing its

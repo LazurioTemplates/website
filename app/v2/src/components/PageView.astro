@@ -78,7 +78,7 @@ const cta = site.settings.callToAction;
   {
     data.shows === "services" && (
       <section class="site-section" aria-labelledby="services-list">
-        <h2 id="services-list" class="site-visually-hidden">
+        <h2 id="services-list" class="ds-visually-hidden">
           {t.servicesList}
         </h2>
         <ServiceGrid site={site} services={site.services} headingLevel={2} />
@@ -88,7 +88,7 @@ const cta = site.settings.callToAction;
   {
     data.shows === "news" && (
       <section class="site-section" aria-labelledby="news-list">
-        <h2 id="news-list" class="site-visually-hidden">
+        <h2 id="news-list" class="ds-visually-hidden">
           {t.newsList}
         </h2>
         <NewsList site={site} news={site.news} headingLevel={2} />

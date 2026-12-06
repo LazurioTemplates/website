@@ -5,7 +5,7 @@ description: Creative campaigns by Example. The idea, photos and video from our 
 order: 20
 price: from CZK 180,000 excl. VAT
 image: ../media/service-campaigns.jpg
-imageAlt: An illuminated campaign poster with blue and terracotta shapes at a bus shelter at dusk, people walking past.
+imageAlt: A studio shoot against a white backdrop. A photographer shoots a man while colleagues watch by the lights.
 ---
 
 ## What you get

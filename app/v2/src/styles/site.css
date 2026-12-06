@@ -12,6 +12,7 @@
   --site-card-min: 320px;
   --site-tile-min: 400px;
   --site-fact-min: 180px;
+  --site-avatar: 64px;
 }
 
 body {
@@ -321,25 +322,33 @@ h3 {
 
 /* ---------- People ---------- */
 
-/* People to talk to, with their portrait across the top of the card. */
+/* People to talk to, with their portrait or initials in a circle. */
 .ds-card.site-person {
-  gap: 0;
-  padding: 0;
-  overflow: hidden;
+  gap: var(--ds-space-16);
 }
 
 .site-person-photo {
-  width: 100%;
-  aspect-ratio: 5 / 4;
+  display: grid;
+  place-items: center;
+  width: var(--site-avatar);
+  height: var(--site-avatar);
+  border-radius: var(--ds-radius-pill);
   object-fit: cover;
-  object-position: 50% 30%;
+}
+
+.site-person-initials {
+  background: var(--ds-color-accent-soft);
+  color: var(--ds-color-accent-strong);
+  font-family: var(--ds-type-title-font);
+  font-size: var(--ds-type-title-size);
+  font-weight: var(--ds-type-title-weight);
+  letter-spacing: var(--ds-type-title-tracking);
 }
 
 .site-person-text {
   display: grid;
   gap: var(--ds-space-4);
   min-width: 0;
-  padding: var(--ds-space-20) var(--ds-space-24) var(--ds-space-24);
 }
 
 .site-person-text > * {

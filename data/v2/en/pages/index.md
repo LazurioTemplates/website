@@ -11,7 +11,7 @@ hero:
     - label: What we do
       href: /services/
 image: ../media/studio.jpg
-imageAlt: Three people from Example in a bright studio at a large table covered with printed campaign designs.
+imageAlt: Two colleagues from Example at a table with designs, behind them a wall of colour and fabric swatches.
 facts:
   - value: "120+"
     label: campaigns for Czech brands

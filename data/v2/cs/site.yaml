@@ -7,7 +7,7 @@ url: https://www.example.com
 locale: cs_CZ
 description: Example je marketingová agentura z Prahy. Značka, kampaně, obsah pro sociální sítě a výkonnostní reklama s výsledky v číslech.
 shareImage: ./media/share.jpg
-shareImageAlt: Tým Example ve studiu nad návrhy kampaně a věta Kampaně, kterých si lidé všimnou.
+shareImageAlt: Značka Example, věta Kampaně, kterých si lidé všimnou, a dvě kolegyně u stolu s návrhy.
 # false until the website is public at `url`: search engines are asked not to
 # index it (robots.txt and the robots meta tag).
 indexing: false

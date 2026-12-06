@@ -10,9 +10,9 @@ problems in the language it builds, so Lazurio and a hosting never publish
 them. A misspelt field name is an error, not something silently ignored.
 
 The content of the template describes Example, an invented marketing
-agency. Nothing in it is a real company, person, price or result, and its
-photographs were generated for the template: they show people and places
-that do not exist (`NOTICE`).
+agency. Nothing in it is a real company, person, price or result. Its
+photographs are stock photographs from Unsplash under the Unsplash License
+(`NOTICE`): the people on them are not Example's staff.
 
 ## Languages
 
@@ -60,7 +60,7 @@ be deleted.
 | `address` | yes | `street`, `postalCode`, `city`, `country` |
 | `hours` | no | Rows of `days` and `time` |
 | `company` | yes | `id` (in Czechia IČO, in quotes), optional `vatId` (DIČ or another VAT number, `CZ12345678`) and `register` (the register entry) |
-| `people` | no | `name`, `role` and optional `email`, `phone` and `photo` (a portrait relative to this file, shown round on the contact page; the name is its alternative text); only people who agreed to be on the website, with their photo |
+| `people` | no | `name`, `role` and optional `email`, `phone` and `photo` (a portrait relative to this file, shown in a circle on the contact page, the name is its alternative text; without it the circle shows the initials); only people who agreed to be on the website, with their photo |
 
 ## Pages: `<language>/pages/<address>.md`
 

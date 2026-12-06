@@ -5,7 +5,7 @@ description: Výkonnostní marketing od Example. Reklama ve vyhledávání a na 
 order: 40
 price: od 35 000 Kč měsíčně bez DPH
 image: ../media/sluzba-vykon.jpg
-imageAlt: Notebook na dubovém stole s grafy návštěvnosti a tržeb, vedle otevřený zápisník se šipkami a šálek kávy.
+imageAlt: Žena pracuje na notebooku s modrými grafy a tabulkami.
 ---
 
 ## Co dostanete

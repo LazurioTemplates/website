@@ -3,7 +3,7 @@ title: Jak jsme za šest týdnů rozjeli kampaň pro rodinnou pražírnu
 date: 2026-09-08
 summary: Nový obal, tři krátká videa a kampaň na sítích. E-shop pražírny prodal v září o 40 % víc kávy než loni.
 image: ../media/aktualita-prazirna.jpg
-imageAlt: Papírové sáčky kávy bez potisku s praženými zrny na cihlovém podkladu, na okraji softbox a fotoaparát.
+imageAlt: Papírový sáček kávy bez potisku na světlém stole.
 ---
 
 Rodinná pražírna z jižních Čech měla skvělou kávu, ale její e-shop znali

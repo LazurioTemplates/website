@@ -5,7 +5,7 @@ description: Performance marketing by Example. Search and social media advertisi
 order: 40
 price: from CZK 35,000 a month excl. VAT
 image: ../media/service-performance.jpg
-imageAlt: A laptop on an oak desk with charts of visits and sales, beside it an open notebook with arrows and a cup of coffee.
+imageAlt: A woman working on a laptop with blue charts and tables.
 ---
 
 ## What you get

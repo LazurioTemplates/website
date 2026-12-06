@@ -21,12 +21,9 @@ people:
     role: Nové spolupráce a nabídky
     email: jana.prikladova@example.com
     phone: +420 123 456 780
-    photo: ./media/jana-prikladova.jpg
   - name: Klára Vzorová
     role: Kreativní ředitelka
     email: klara.vzorova@example.com
-    photo: ./media/klara-vzorova.jpg
   - name: Petr Ukázka
     role: Běžící kampaně a přehledy
     email: petr.ukazka@example.com
-    photo: ./media/petr-ukazka.jpg

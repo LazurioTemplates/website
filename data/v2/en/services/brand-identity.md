@@ -5,7 +5,7 @@ description: Brand and visual identity by Example. A logo, colours, type and ton
 order: 10
 price: from CZK 120,000 excl. VAT
 image: ../media/service-brand.jpg
-imageAlt: Business cards, colour swatches in deep blue, sand and terracotta, a paper bag and a sketchbook with logo drafts.
+imageAlt: A desk with colour swatches, pens and sketches of shapes beside a keyboard.
 ---
 
 ## What you get

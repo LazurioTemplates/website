@@ -5,7 +5,7 @@ description: Social media and content by Example. A monthly plan, photos and sho
 order: 30
 price: from CZK 45,000 a month excl. VAT
 image: ../media/service-content.jpg
-imageAlt: Hands holding a phone on a gimbal, filming a ceramic coffee cup on a set table.
+imageAlt: A phone on a gimbal films the sea and boats at a pink sunset.
 ---
 
 ## What you get

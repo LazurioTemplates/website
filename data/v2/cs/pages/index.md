@@ -11,7 +11,7 @@ hero:
     - label: Co děláme
       href: /sluzby/
 image: ../media/studio.jpg
-imageAlt: Tři lidé z Example ve světlém studiu u velkého stolu s vytištěnými návrhy kampaně.
+imageAlt: Dvě kolegyně z Example u stolu s návrhy, za nimi stěna se vzorníky barev a látek.
 facts:
   - value: "120+"
     label: kampaní pro české značky
