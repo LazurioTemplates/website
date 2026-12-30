@@ -59,18 +59,9 @@ describe("module contract", () => {
   });
 
   test("CI runs the pinned Bun and the one check", () => {
-    const bun = packageJson.packageManager.replace("bun@", "");
-    for (const path of [".github/workflows/check.yml", ".github/workflows/windows.yml"]) {
-      const workflow = read(path);
-      expect(workflow, path).toContain(`bun-version: ${bun}`);
-      expect(workflow, path).toContain("run: bun run check");
-      expect(workflow, path).toContain("working-directory: app/v2");
-    }
-    expect(read(".github/workflows/check.yml")).toContain(`test "$(bun --version)" = "${bun}"`);
-    // Windows runs only for pull requests that change code, and on request.
-    const windows = read(".github/workflows/windows.yml");
-    expect(windows).toMatch(/pull_request:\n\s+paths:\n\s+- /);
-    expect(windows).toContain("workflow_dispatch:");
-    expect(windows).not.toMatch(/\bpush:/);
+    const workflow = read(".github/workflows/check.yml");
+    expect(workflow).toContain("bun-version-file: app/v2/package.json");
+    expect(workflow).toContain("run: bun run check");
+    expect(workflow).toContain("working-directory: app/v2");
   });
 });

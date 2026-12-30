@@ -70,7 +70,7 @@ similar services work the same way. The settings:
 | Root directory | `app/v2` |
 | Build command | `bun install --frozen-lockfile && bun run build` |
 | Output directory | `dist` |
-| Bun | 1.4.4, as `packageManager` pins it (the service's setting for the Bun version) |
+| Bun | the version `packageManager` in `app/v2/package.json` pins (the service's setting for the Bun version) |
 
 The service gets read access to the repository through its own GitHub app,
 which an Owner of the Organization approves. Its preview addresses show the

@@ -23,7 +23,7 @@ knowledge base):
 
 | Tool | Version | Why |
 | --- | --- | --- |
-| Bun (`packageManager`, runtime, tests) | 1.4.4 | The App's runtime in Lazurio; `bun test` needs no other test runner |
+| Bun (runtime, tests) | `packageManager` in `app/v2/package.json` | The App's runtime in Lazurio; `bun test` needs no other test runner |
 | Astro | 7.4.5 | Static build, content collections with Zod schemas, image optimization |
 | `@astrojs/check` | 0.9.12 | Type check of `.astro` files |
 | TypeScript | 6.0.3 | `astro check` does not support TypeScript 7 yet |
@@ -34,6 +34,10 @@ knowledge base):
 register it: Astro renders its pages without Vite's `transformIndexHtml`,
 which `viteDevFramePlugin` needs, so the `content` profile takes the pin
 without a plugin until module-kit offers a way for Astro.
+
+Bun moves on its own, not with a profile release: `packageManager` in
+`app/v2/package.json` is its version, with `@types/bun` at the same one, and
+the CI reads it from there.
 
 Every dependency is pinned exactly (no `^` or `~`) and `bun.lock` is
 committed; the module test fails on a range. As the profile asks, Biome
@@ -80,8 +84,8 @@ addresses, link previews, alternative texts, landmarks, links that lead
 somewhere, no other origin, little JavaScript and the words of one language;
 every kind of content mistake on copies of the fixture; the build stopping on
 a broken content rule; contrast of the colours the website uses, styles from
-tokens only, the design system package, paths that check out on Windows, the
-skills, the start and build contracts of the Lazurio Module Standard and the
+tokens only, the design system package, no two paths that differ only
+in case, the skills, the start and build contracts of the Lazurio Module Standard and the
 module's files. `app/v2/tests/template/` adds the template's own contract and
 an adoption in each language; it skips in an adopted module.
 

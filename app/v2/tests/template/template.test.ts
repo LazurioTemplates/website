@@ -43,7 +43,6 @@ describe.skipIf(!isTemplate)("template contract", () => {
   });
 
   test("is on the stack profile it names, and its changelog names the version", () => {
-    expect(packageJson.packageManager).toBe("bun@1.4.4");
     expect(packageJson.dependencies.astro).toBe("7.4.5");
     expect(packageJson.devDependencies.typescript).toBe("6.0.3");
     expect(packageJson.devDependencies["@biomejs/biome"]).toBe("2.6.4");

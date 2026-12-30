@@ -81,7 +81,7 @@ module instead.
 
 - Lazurio on the Environment runs Apps declared with `lazurio.runtime.v1` and
   `lazurio.preparation.v1`, knows `build_output` and `static_fallback`, and
-  fetches the Bun the App pins (`packageManager`, `bun@1.4.4` in this release).
+  provides Bun.
   `lazurio module list <Organization> --json` must list the Organization's
   modules.
 - The App is static (`build_output: "dist"`) and declares no secrets and no
@@ -137,7 +137,7 @@ commit the merge, resolve the files the scaffold and the template both have:
 | `app/v2/` (the rest), `data/v2/`, `.agents/`, `.claude/`, `docs/`, `.gitattributes` | | the template's |
 | `README.md`, `AGENTS.md` | | the template's, then adapt them (step 7) |
 | `.gitignore` | | the template's: it keeps ignoring the build outputs of the deleted `app/v1` |
-| `.github/workflows/` | | the template's `check.yml` and `windows.yml` |
+| `.github/workflows/` | | the template's `check.yml` |
 | `.github/CODEOWNERS` | the target's Team, or no file when the Organization does not use one | |
 
 Then `git commit -m "Website: adopt template release v<version>"`.
