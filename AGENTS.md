@@ -173,8 +173,8 @@ stay publishable:
   company's content, people, customers, logos or data, and never an image or
   font without a license that allows it (record it in `NOTICE`);
 - the App stays generation `app/v2` on the content stack profile with exact
-  versions; tool versions change only in a stack profile release or a
-  generation change (`docs/extending.md`);
+  versions; tool versions except Bun, which moves on its own, change only in a
+  stack profile release or a generation change (`docs/extending.md`);
 - a change that adopted modules must follow in their own files is a major
   release and says what to do in `CHANGELOG.md`;
 - keep `docs/adoption.md`, `docs/extending.md`, `docs/publishing.md`,

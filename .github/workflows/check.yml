@@ -1,7 +1,7 @@
 name: Check
 
 # One Linux job runs every gate on every pull request and every push to main
-# (Lazurio Module Standard, CI). Windows runs separately, see windows.yml.
+# (Lazurio Module Standard, CI).
 on:
   pull_request:
   push:
@@ -26,11 +26,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
-          bun-version: 1.4.4
-      - run: test "$(bun --version)" = "1.4.4"
+          bun-version-file: app/v2/package.json
       - run: bun install --frozen-lockfile
       # Types (astro check), Biome, the content of data/v2 and the tests: the
       # site model, SEO and accessibility of the build, design tokens and the
-      # design system lock, paths that check out on Windows, the template
-      # contract, the skills, start and build.
+      # design system lock, no two paths that differ only in case, the
+      # template contract, the skills, start and build.
       - run: bun run check
